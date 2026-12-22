@@ -114,9 +114,9 @@ const finale = (() => {
           { transform: hop, offset: .41, easing: "ease-in" },
           { transform: middle, offset: .48 },
         ] : []),
-        { transform: middle, ...bright, offset: .8, easing: "ease-in-out" },
+        { transform: middle, ...bright, offset: .65, easing: "ease-in-out" },
         { opacity: 1, transform: "none", color: getComputedStyle(el).color, textShadow: "none", offset: 1 },
-      ], 3350, 850, "linear");
+      ], 2560, 850, "linear");
     });
   }
 
@@ -132,7 +132,6 @@ const finale = (() => {
 
   function showPinyin() {
     cancelAnimations();
-    hush();
     dialog.dataset.stage = "pinyin";
     wishStage.hidden = false;
     wishStage.inert = false;
@@ -196,8 +195,7 @@ const finale = (() => {
         { backgroundColor: "#ffe395", color: "#6f291d" }], 380, index * 105);
     });
     animate(find(".winter-night"), [{ opacity: 0 }, { opacity: 1 }], 760, 645);
-    // Hold the gathered letters longer before the paper appears.
-    animate(find(".wish-sheet .letter-paper"), [{ opacity: 0 }, { opacity: 1 }], 750, 3450);
+    // Preserve the original letter/chime timing, then hold before drawing the underline.
     animate(find(".pen-stroke"), [{ opacity: 0 }, { opacity: 1 }], 300, 4100);
     animate(find(".pen-stroke path"), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
       650, 4200, "ease", showPinyin);

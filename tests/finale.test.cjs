@@ -5,8 +5,14 @@ const path=require("node:path");
 const vm=require("node:vm");
 const root=path.join(__dirname,"..");
 
-function endingPage({reduced=false}={}) {
+function endingPage({reduced=false,sound=false}={}) {
   const effects=[], elements=new Map();
+  const tones=[], gains=[];
+  class AudioContext {
+    constructor(){this.currentTime=10;this.state="running";this.destination={};}
+    createGain(){const node={peak:0,gain:{setValueAtTime(){},linearRampToValueAtTime(value){node.peak=value;},exponentialRampToValueAtTime(){}},connect(other){return other;},disconnect(){this.disconnected=true;}};gains.push(node);return node;}
+    createOscillator(){const tone={frequency:{value:0},connect(other){return other;},start(time){this.startAt=time;},stop(time){this.stopAt=time;}};tones.push(tone);return tone;}
+  }
   class Element {
     constructor() {this.children=[];this.dataset={};this.listeners={};this.attributes={};this.hidden=false;this.inert=false;this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x)};}
     set textContent(value) {this.children=[String(value)];}
@@ -28,14 +34,15 @@ function endingPage({reduced=false}={}) {
   let stopped=0;
   const context=vm.createContext({
     document:{querySelector:element,createElement:()=>new Element(),addEventListener(){}},
-    window:{addEventListener(){}},FORUM_DISCUSSION_URL:"discussion.html",effectsEnabled:false,
+    window:{addEventListener(){},AudioContext:sound?AudioContext:undefined},AudioContext,
+    FORUM_DISCUSSION_URL:"discussion.html",effectsEnabled:sound,
     matchMedia:()=>({matches:reduced}),innerWidth:1000,innerHeight:800,
     getComputedStyle:()=>({color:"#233f31"}),stopMusicForFinale(){stopped++;},
   });
   vm.runInContext(fs.readFileSync(path.join(root,"finale.js"),"utf8"),context);
   const sources=["Give me",..."HOUHUIYA","o"].map(text=>{const node=new Element();node.textContent=text;node.value=text;return node;});
   context.sources=sources;
-  return {dialog,wish,effects,element,sources,context,
+  return {dialog,wish,effects,element,sources,context,tones,gains,
     open(){vm.runInContext("finale.open(sources)",context);},
     skip(){element("#replay-finale").onclick();},
     click(target=element(".wish-stage")){dialog.emit("click",{target});},
@@ -49,12 +56,35 @@ test("the longer opening ends on pinyin and never automatically reveals the card
   assert.equal(page.dialog.dataset.stage,"intro");
   page.click();assert.equal(page.dialog.dataset.stage,"intro");
   const end=page.effects.findLast(effect=>effect.onfinish);
+  assert.equal(page.effects[0].options.duration,2560);
   assert.equal(end.options.delay+end.options.duration,4850);
   page.finishIntro();
   assert.equal(page.dialog.dataset.stage,"pinyin");
   assert.equal(page.wish.textContent,"Give Mehouhuiyao");
   assert.equal(page.element(".card-stage").hidden,true);
   assert.equal(page.element(".wish-stage").inert,false);
+});
+
+test("the original chime notes and tails survive the pinyin pause, including reduced motion",()=>{
+  const notes=[...[74,78,81,86,85,81,78,76].map((midi,i)=>[.105*i,midi,.032]),[1.02,81,.045],[2.08,86,.05],[2.65,69,.035],[2.86,74,.04],[3.07,78,.04],[3.5,81,.035]];
+  for(const reduced of [false,true]) {
+    const page=endingPage({sound:true,reduced});page.open();
+    if(!reduced)page.skip();
+    assert.equal(page.dialog.dataset.stage,"pinyin");
+    assert.equal(page.tones.length,28);
+    let index=0;
+    for(const [delay,midi,volume] of notes) for(const [ratio,level,duration] of [[1,volume,1.55],[2.01,volume*.2,.42]]) {
+      const tone=page.tones[index];
+      assert.ok(Math.abs(tone.frequency.value-440*2**((midi-69)/12)*ratio)<1e-8);
+      assert.equal(tone.startAt,10+delay);
+      assert.equal(tone.stopAt,10+delay+duration);
+      assert.equal(page.gains[index+1].peak,level);
+      index++;
+    }
+    assert.equal(page.gains[0].disconnected,undefined);
+    page.click();assert.equal(page.gains[0].disconnected,undefined);
+    page.element("#close-finale").onclick();assert.equal(page.gains[0].disconnected,true);
+  }
 });
 
 test("two separate clicks change only the phrase, then fade it before showing body-only card",()=>{
