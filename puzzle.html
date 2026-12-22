@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>填字谜题 · Missing Christmas</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="puzzle-layout.css?v=4">
+  <link rel="stylesheet" href="finale.css?v=7">
+  <script src="content.js?v=6" defer></script>
+  <script src="temporary-content.js?v=6" defer></script>
+  <script src="progress.js?v=4" defer></script>
+  <script src="music.js?v=8" defer></script>
+  <script src="finale.js?v=8" defer></script>
+  <script src="puzzle.js?v=10" defer></script>
+</head>
+<body class="game-page puzzle-page">
+  <main class="puzzle-stage">
+    <button class="sound-toggle" type="button" aria-pressed="true" aria-label="背景音乐">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 12h5l8-6v20l-8-6H4zM21 12a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+        <path class="sound-slash" d="M5 27 27 5"/>
+      </svg>
+    </button>
+    <audio id="christmas-music" src="assets/jingle-bells-fairytale-hq.wav" preload="auto" loop></audio>
+    <div class="puzzle-art" aria-hidden="true"></div>
+
+    <section class="puzzle-paper" aria-label="填字谜题">
+      <header class="puzzle-header">
+        <p id="puzzle-directions">点击列顶编号查看提示。每格填一个英文字母，从左到右读金色格。填完后点击「检查答案」。</p>
+        <p id="cross-hint" class="hint" hidden></p>
+      </header>
+
+      <form id="puzzle-form" autocomplete="off" aria-describedby="puzzle-directions">
+        <div class="puzzle-body">
+          <div class="puzzle-grid" id="puzzle-grid" aria-label="八道谜题填字格"></div>
+          <p id="puzzle-guide" hidden></p>
+        </div>
+        <div class="puzzle-controls">
+          <button type="button" class="text-button" id="puzzle-help" aria-expanded="false" aria-controls="puzzle-guide">帮助</button>
+          <button type="submit" class="check-puzzle" aria-haspopup="dialog">检查答案</button>
+          <p id="puzzle-status" role="status"></p>
+          <p id="puzzle-result" role="status"></p>
+        </div>
+      </form>
+      <a class="back-box" href="index.html">返回礼物箱</a>
+    </section>
+  </main>
+  <dialog id="finale" aria-labelledby="finale-title" aria-describedby="finale-answer">
+    <div class="winter-night" aria-hidden="true"></div>
+    <div class="finale-tools">
+      <button type="button" id="close-finale">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        回到字谜
+      </button>
+      <button type="button" id="replay-finale">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1 6M4 4v6h6"/></svg>
+        <span>再看一遍</span>
+      </button>
+    </div>
+    <div class="finale-content">
+      <h1 id="finale-title" tabindex="-1" autofocus>最终字谜已解开</h1>
+      <article class="keepsake">
+        <div class="letter-paper" aria-hidden="true"></div>
+        <div class="wish" lang="en" aria-hidden="true"></div>
+        <div class="letter-copy">
+          <svg class="pen-stroke" viewBox="0 0 360 31" aria-hidden="true">
+            <path pathLength="1" d="M8 23Q126 5 325 12Q317 14 281 18M334 13l18-5-12 15 1-21 9 17-16-6"/>
+          </svg>
+          <h2 id="finale-answer"><span class="visually-hidden" lang="en"></span>给我后悔药</h2>
+          <div class="afterthought">
+            <p>这里是管理员【是猫不是冻梨】。这就是我的圣诞礼物的结局。很感谢您游玩到这里。面对充斥着个人感情的谜题与叙述，你也能完成它，很了不起。最后还有一点点的收尾内容，也有一些谜题之外的隐藏彩蛋，您可以继续探索。如果您遇到了问题，我也制作了解答与讨论页。<a id="ending-discussion" href="discussion.html" target="_blank" rel="noopener">链接放在这里</a>。</p>
+            <p>最后，祝您能够和您在乎的人度过幸福的冬天。</p>
+            <p class="signoff">圣诞快乐。</p>
+          </div>
+        </div>
+      </article>
+      <div class="finale-actions">
+        <p id="finale-missing" hidden></p>
+        <a id="finale-next" href="index.html">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path d="m3 9 11-5 11 5-11 5zM3 9v12l11 5 11-5V9M14 14v12M9 6.3l11 5V16l-3 1.5v-4.8L6 7.6"/>
+          </svg>
+          <span>返回礼物箱</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

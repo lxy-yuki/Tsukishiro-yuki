@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 698" width="1240" height="698" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sage" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#96af78" stop-opacity=".56"/><stop offset=".22" stop-color="#98b178"/>
+      <stop offset=".43" stop-color="#c5cea0"/><stop offset=".72" stop-color="#9fb37e"/>
+      <stop offset=".93" stop-color="#b6c893"/><stop offset="1" stop-color="#859f63" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="rose" x1=".12" y1=".2" x2=".94" y2=".8">
+      <stop stop-color="#955654"/><stop offset=".52" stop-color="#d08c80"/>
+      <stop offset=".8" stop-color="#a75b59"/><stop offset="1" stop-color="#c58681"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M265 658 Q292 646 350 633 Q391 624 411 598 C443 558 464 549 501 570 Q525 592 572 562
+      C632 528 686 534 757 477 L945 407 Q1009 415 1061 351 Q1092 325 1132 300 Q1142 291 1165 298 L1199 295 1181 310 1203 328
+      Q1152 314 1115 345 C1063 381 1030 422 970 434 L775 499 C694 554 629 563 570 602 Q513 634 481 601 C458 585 446 603 412 629 L351 677 337 662 294 665Z"
+      fill="url(#sage)" stroke="#7d9966" stroke-width="2.4" stroke-opacity=".68"/>
+    <path d="M350 673 C382 632 411 620 445 596 Q418 627 350 673 M481 561 Q518 596 553 575 C522 616 500 594 481 561
+      M1060 353 Q1087 325 1137 299 L1117 321 Q1076 357 1060 353" fill="#68864c" opacity=".44"/>
+    <path d="M280 656 Q375 638 401 617 C466 543 470 569 514 589 Q536 596 579 564 Q625 539 684 526
+      M576 594 Q650 552 727 515 M961 417 C1049 399 1067 327 1152 299 M1105 348 Q1162 311 1191 327"
+      stroke="#f0eabb" stroke-width="3" stroke-opacity=".54" fill="none"/>
+    <path d="M312 654Q387 638 403 624 M348 668Q389 627 446 607 M1086 358Q1110 340 1128 324" stroke="#567846" opacity=".57" stroke-width="2" fill="none"/>
+    <path d="M840 396 C903 431 903 446 967 468 Q1032 503 1093 540 C1125 558 1122 573 1162 575 Q1198 579 1222 592 L1204 596 1222 605
+      C1172 596 1150 616 1113 592 Q1097 567 1065 555 L952 498 Q869 463 821 426Z"
+      fill="url(#rose)" stroke="#904d50" stroke-width="2" stroke-opacity=".65"/>
+    <path d="M902 452Q973 468 1096 547M1134 577Q1148 582 1179 583L1212 593M953 494L1063 549"
+      stroke="#f2c6a4" stroke-width="2.5" stroke-opacity=".55" fill="none"/>
+    <path d="M1112 591Q1137 594 1166 576Q1152 605 1112 591" fill="#843d41" opacity=".52"/>
+  </g>
+</svg>

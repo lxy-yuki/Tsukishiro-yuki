@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 87 268 285" width="536" height="570">
+  <!-- Drawn in tabletop coordinates, prior to the shared camera transform. -->
+  <defs>
+    <linearGradient id="ivory" x1="0" x2=".28" y1="0" y2="1">
+      <stop stop-color="#fffbee"/><stop offset="1" stop-color="#f1dfbd"/>
+    </linearGradient>
+    <linearGradient id="fir" x2=".25" y2="1">
+      <stop stop-color="#477951"/><stop offset=".62" stop-color="#366546"/><stop offset="1" stop-color="#2d583c"/>
+    </linearGradient>
+    <linearGradient id="lap" x1="0" x2=".85" y1=".5" y2=".8">
+      <stop stop-color="#3d704d"/><stop offset="1" stop-color="#29573c"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" x2=".72" y1=".18" y2="1">
+      <stop stop-color="#568457"/><stop offset=".45" stop-color="#47794e"/><stop offset="1" stop-color="#386745"/>
+    </linearGradient>
+    <radialGradient id="wax" cx=".38" cy=".16" r=".82">
+      <stop stop-color="#d99172"/><stop offset=".47" stop-color="#b7563e"/><stop offset="1" stop-color="#80392e"/>
+    </radialGradient>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4.2"/>
+    </filter>
+    <filter id="press" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.45"/>
+    </filter>
+    <path id="sheet" d="M-80-54Q-10-53 81-54L80 54Q19 53-81 54Z"/>
+    <path id="sheet2" d="M-86-54Q-29-53 86-54L85.5 54Q24 53-86 54Z"/>
+    <path id="seal" d="M-15 -3Q-15-10-8-12Q-4-16 3-14Q10-14 13-8Q17-2 14 4Q14 11 7 13Q0 17-6 14Q-15 12-14 6Q-17 2-15-3Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(175 199) rotate(-34)">
+      <use href="#sheet" transform="translate(-1 7)" fill="#67361d" opacity=".22" filter="url(#soft)"/>
+      <use href="#sheet" transform="translate(0 3)" fill="#613c1c" opacity=".42" filter="url(#press)"/>
+      <use href="#sheet" transform="translate(0 2)" fill="#d5bb8d" stroke="#b89262" stroke-width="1.2"/>
+      <use href="#sheet" fill="url(#ivory)" stroke="#d0b888" stroke-width="1.1"/>
+      <path d="M-80 53 L0-11 80 53" fill="#f9ecd3" stroke="#d0b78d" stroke-width="1.25"/>
+      <path d="M-80-52 L-7 13 Q0 19 6 14 L80-52" fill="#cbad80" opacity=".62" filter="url(#press)"/>
+      <path d="M-80-54 L-6 9 Q0 15 6 10 L81-54 Q-5-53-80-54Z" fill="#fff5df" stroke="#d9bd90" stroke-width="1.1"/>
+      <path d="M-78-51 L-4 10 M-78-51Q-21-50 76-52" fill="none" stroke="#fffdf4" stroke-width="2"/>
+      <path d="M-75-47 L-75 47 70 47" fill="none" stroke="#d4b989" stroke-width="1" stroke-dasharray="4 4"/>
+    </g>
+    <g transform="translate(212 249) rotate(-48)">
+      <use href="#sheet2" transform="translate(-1 9)" fill="#57301c" opacity=".23" filter="url(#soft)"/>
+      <use href="#sheet2" transform="translate(0 4)" fill="#462212" opacity=".46" filter="url(#press)"/>
+      <use href="#sheet2" transform="translate(0 2)" fill="#24472f" stroke="#24442e" stroke-width="2"/>
+      <use href="#sheet2" transform="translate(0 1)" fill="#87a070" stroke="#65805b"/>
+      <use href="#sheet2" fill="url(#fir)" stroke="#254d37" stroke-width="1.6"/>
+      <path d="M-86 54 Q-60 32 -6 -8 Q1 -15 8 -9 L85.5 54Z" fill="url(#lap)" stroke="#234b36" stroke-width="1.25"/>
+      <path d="M-80 51L-5-6 M11-4L79 50" fill="none" stroke="#86a071" stroke-width="1" opacity=".67"/>
+      <path d="M-86 -53 L-7 18 Q0 25 8 18 L87 -52Z" fill="#123423" opacity=".44" filter="url(#press)"/>
+      <path d="M-86-54 Q-26-53 86-54 L8 12Q0 19-8 12Z" fill="url(#flap)" stroke="#254f36" stroke-width="1.5"/>
+      <path d="M-81-52 L-6 9 Q0 14 7 9 L81-52" stroke="#dfcb8b" stroke-width="1.1" opacity=".87" fill="none"/>
+      <path d="M-83 48 L-83-51 Q-25-50 79-51" stroke="#91ab79" stroke-width="1.25" fill="none" opacity=".8"/>
+      <path d="M-82 51Q-33 50 78 51" stroke="#95a971" fill="none" stroke-width=".9" opacity=".61"/>
+      <g transform="translate(0 5)">
+        <use href="#seal" fill="#102d1c" transform="translate(-2 5)" opacity=".67" filter="url(#press)"/>
+        <use href="#seal" fill="#7f3829" transform="translate(-1 1.9)"/>
+        <use href="#seal" fill="url(#wax)" stroke="#8c412e" stroke-width="1"/>
+        <circle r="10.65" fill="#af503b" stroke="#e5a073" stroke-width="1.15"/>
+        <path d="M-5-13Q-2-15 4-13" stroke="#f3b594" fill="none" stroke-width="1.25"/>
+        <path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5 M-2-5L0-3 2-5M-2 5L0 3 2 5" stroke="#ffdb9d" stroke-width="1.3" fill="none"/>
+      </g>
+    </g>
+    <!-- A short cord runs from beneath the seal to the punched tag. -->
+    <path d="M221 247 C247 232 207 207 225 177" stroke="#183b25" stroke-width="2.6" fill="none" opacity=".43" filter="url(#press)"/>
+    <path d="M220 246 C245 228 206 207 224 175" stroke="#d9bd83" stroke-width="1.65" fill="none"/>
+    <g transform="translate(259 188) rotate(20)">
+      <path d="M-44 0 L-34-16H44V16H-34Z" fill="#3b2418" opacity=".38" transform="translate(1 4)" filter="url(#press)"/>
+      <path d="M-44 0 L-34-16H44V16H-34Z" fill="url(#ivory)" stroke="#bd9f73" stroke-width="1.25"/>
+      <circle cx="-33.5" r="3.4" fill="#485630" stroke="#c6a36c" stroke-width="1.4"/>
+      <path d="M-43 6Q-38 11-33.5 0" fill="none" stroke="#d7b577" stroke-width="1.65"/>
+    </g>
+  </g>
+</svg>

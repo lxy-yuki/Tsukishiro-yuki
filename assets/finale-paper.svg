@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" preserveAspectRatio="none">
+  <defs>
+    <filter id="pulp" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="arch" d="M-39 0a39 39 0 0 1 78 0" fill="none"/>
+    <path id="dates" d="M-44 0a44 44 0 0 0 88 0" fill="none"/>
+    <path id="sprig" d="M15 1Q47-12 73-6M24-2L31-15M35-5L45-17M48-7L63-16M31-4L41 2M43-6L54 0M55-7L68-3"/>
+    <path id="fir" d="M0-17-8-4-4-5-12 6-7 5-15 16 0 13 14 16 7 5 11 6 3-5 8-4Z"/>
+    <path id="star" d="M0-14 3-4 14-4 5 2 8 13 0 6-9 12-6 2-14-5-3-4Z"/>
+  </defs>
+  <rect width="500" height="500" filter="url(#pulp)" opacity=".23" style="mix-blend-mode:multiply"/>
+  <g fill="none" stroke="#ac753e" opacity=".56">
+    <path d="M26 17H472q0 12 11 12v442q-11 0-11 12H26"/>
+    <path stroke-width=".6" d="M26 21H468q2 10 11 11v436q-9 1-11 11H26"/>
+  </g>
+  <g transform="translate(250 63)" stroke-linecap="round">
+    <g stroke="#3d6240" stroke-width="2.5" fill="none">
+      <use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/>
+    </g>
+    <use href="#star" fill="#c78a28" transform="rotate(7)"/>
+    <g fill="#9e3323"><circle cx="24" cy="6" r="4"/><circle cx="-24" cy="6" r="4"/>
+    <circle cx="33" cy="9" r="3"/><circle cx="-33" cy="9" r="3"/></g>
+  </g>
+  <!-- Postmark on the lower right corner of the letter -->
+  <g transform="translate(416 421) rotate(-15) scale(.82)" opacity=".78">
+    <g stroke="#a03827" fill="none">
+      <circle r="53" stroke-width="2"/><circle r="49"/><circle r="34"/>
+      <path stroke-width="1.8" d="M-108-7q11 6 28 0t25-1M-108 1q11 6 28 0t25-1M-108 9q11 6 28 0t25-1M-108 17q11 6 28 0t27-1"/>
+    </g>
+    <g fill="#9b3527" font-family="Georgia,serif" text-anchor="middle" font-weight="bold">
+      <text font-size="10.3" letter-spacing=".8"><textPath href="#arch" startOffset="50%">MISSING CHRISTMAS</textPath></text>
+      <use href="#fir" transform="translate(0 2) scale(.91)"/>
+      <use href="#fir" transform="translate(-15 7) scale(.58)"/>
+      <use href="#fir" transform="translate(15 7) scale(.58)"/>
+      <use href="#star" transform="translate(0 -21) scale(.28)"/>
+      <text y="27" font-size="9" letter-spacing=".7">12 · 25</text>
+      <text y="6" x="-41" font-size="12">✶</text>
+      <text y="6" x="41" font-size="12">✶</text>
+      <text font-size="12" letter-spacing="2"><textPath href="#dates" startOffset="50%">2015 — 2026</textPath></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7ebd6">
+  <title>Missing Christmas · 圣诞礼物箱</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="home-table.css?v=6">
+  <script src="content.js?v=6" defer></script>
+  <script src="temporary-content.js?v=6" defer></script>
+  <script src="progress.js?v=4" defer></script>
+  <script src="music.js?v=8" defer></script>
+  <script src="gift-art.js" defer></script>
+  <script src="presents.js" defer></script>
+</head>
+<body class="game-page present-page">
+  <main class="present-stage">
+    <button class="sound-toggle" type="button" aria-pressed="true" aria-label="背景音乐">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 12h5l8-6v20l-8-6H4zM21 12a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+        <path class="sound-slash" d="M5 27 27 5"/>
+      </svg>
+    </button>
+    <audio id="christmas-music" src="assets/jingle-bells-fairytale-hq.wav" preload="auto" loop></audio>
+
+    <section class="present-intro" aria-labelledby="game-title">
+      <a class="forum-link" href="forum.html" target="_blank" rel="noopener">
+        <span aria-hidden="true">❋</span> 回论坛
+      </a>
+      <h1 class="game-title" id="game-title" lang="en"><i>Missing</i> Christmas</h1>
+      <div class="intro-actions">
+        <button class="help-toggle" id="help-toggle" aria-expanded="false" aria-controls="guide" type="button"><span aria-hidden="true">?</span> 帮助</button>
+        <a class="search-link" href="chat.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg>
+        <span>关键词搜索</span>
+        </a>
+      </div>
+      <p id="guide" hidden></p>
+    </section>
+
+    <section class="gift-scene" aria-label="圣诞礼物箱">
+      <div class="stationery">
+        <button class="puzzle-link" type="button" aria-label="打开信封" aria-haspopup="dialog">
+          <img src="assets/present-mail.svg" alt="" width="245" height="151" draggable="false">
+          <span lang="en">puzzle</span>
+        </button>
+      </div>
+      <img class="gift-box" src="image/box0.png" alt="" width="3840" height="2160" draggable="false" fetchpriority="high">
+      <div class="gift-layers" id="gift-layers"></div>
+      <div class="gift-numbers" id="gift-numbers" aria-label="选择礼物"></div>
+    </section>
+
+    <section class="gift-detail" id="gift-detail" aria-labelledby="detail-title" hidden>
+      <div class="detail-card">
+        <p class="detail-number" id="detail-number"></p>
+        <h2 id="detail-title" tabindex="-1"></h2>
+        <p id="detail-description" tabindex="0"></p>
+        <button class="text-button expand-copy" id="expand-copy" type="button" aria-controls="detail-description" aria-expanded="false" hidden>展开全文</button>
+        <form id="gift-form" class="detail-field" autocomplete="off">
+          <h3 id="riddle-title"></h3>
+          <p id="detail-hint" class="hint"></p>
+          <div class="answer-line">
+            <input id="gift-answer" aria-labelledby="riddle-title" aria-describedby="detail-hint" placeholder="输入谜底" enterkeyhint="done" required>
+            <button type="submit" aria-label="提交谜底">↵</button>
+          </div>
+        </form>
+        <div class="detail-links">
+          <button type="button" class="text-button" id="go-home">返回礼物箱</button>
+          <a href="chat.html" target="_blank" rel="noopener">关键词搜索 ↗</a>
+          <button type="button" class="text-button" id="read-memory" hidden>重读回忆</button>
+        </div>
+      </div>
+      <div class="detail-scene">
+        <div class="stationery" aria-hidden="true"></div>
+        <img class="detail-box" src="image/box0.1.png" alt="" width="3840" height="2160">
+        <button id="detail-return" class="detail-gift" type="button" aria-label="点击礼物返回礼物箱">
+          <span id="detail-image" aria-hidden="true"></span>
+        </button>
+        <span class="detail-instruction">点击礼物返回</span>
+      </div>
+    </section>
+    <section id="memory" class="memory-page" aria-labelledby="memory-title" hidden>
+      <article class="memory-paper">
+        <div class="ornament" aria-hidden="true"><span class="ornament-star"></span></div>
+        <small id="memory-number"></small>
+        <h2 id="memory-title" tabindex="-1"></h2>
+        <p id="memory-copy"></p>
+        <p class="hint" id="memory-hint"></p>
+        <button id="memory-back" class="action" type="button">返回物品</button>
+        <button id="memory-home" class="text-button" type="button">返回礼物箱</button>
+      </article>
+    </section>
+  </main>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <dialog class="paper-dialog" id="envelope" aria-labelledby="code-title">
+    <button type="button" class="dialog-close" aria-label="关闭">×</button>
+    <div class="ornament" aria-hidden="true"><span class="ornament-star"></span></div>
+    <h2 id="code-title"></h2>
+    <p id="code-hint" class="hint"></p>
+    <div class="digits" role="group" aria-labelledby="code-title" aria-describedby="code-note"></div>
+    <p id="code-note">输入正确的数字会被锁定</p>
+  </dialog>
+  <dialog class="paper-dialog" id="wrong" aria-labelledby="retry-title">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="关闭">×</button>
+      <div class="ornament" aria-hidden="true"><span class="ornament-star"></span></div>
+      <p id="retry-title">再想想她们的回忆吧。</p>
+      <button class="action" autofocus>再试一次</button>
+    </form>
+  </dialog>
+</body>
+</html>

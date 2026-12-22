@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7ede0">
+  <title>线索查找 · Missing Christmas</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="chat.css?v=7">
+  <script src="content.js?v=6" defer></script>
+  <script src="progress.js?v=4" defer></script>
+  <script src="search.js?v=7" defer></script>
+  <script src="chat.js?v=7" defer></script>
+</head>
+<body class="game-page chat-page">
+  <div class="chat-snow" aria-hidden="true"></div>
+  <main class="chat-stage">
+    <aside class="chat-side">
+      <div class="chat-stars" aria-hidden="true">
+        <span class="pendant"></span>
+        <span class="pendant"></span>
+        <span class="pendant"></span>
+      </div>
+      <a class="chat-back" href="index.html">返回礼物箱</a>
+    </aside>
+    <section class="chat-window" aria-label="线索查找">
+      <div class="chat-header">
+        <button type="button" id="clear-errors" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/></svg>
+          清空错误搜索记录
+        </button>
+      </div>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="聊天记录" tabindex="0"></div>
+      <form class="chat-compose" id="chat-form" autocomplete="off">
+        <label class="visually-hidden" for="chat-input">输入关键词</label>
+        <input id="chat-input" type="text" placeholder="输入关键词…" maxlength="250" enterkeyhint="send">
+        <button type="submit" id="chat-send" disabled>发送</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

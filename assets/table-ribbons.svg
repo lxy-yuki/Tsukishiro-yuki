@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="698" viewBox="0 0 1240 698">
+  <!-- The two selvedges follow the same curve. At a curl the side facing
+       the viewer changes where the edge tangent aligns with the fabric width. -->
+  <style>
+    /* On phones the viewer sees only the right 62% of the table. Turn the
+       loose end toward the viewer, keeping the other end under the carton. */
+    #compact:target { transform:matrix(.81,-.16,.12,.86,111,178) }
+    .short, #compact:target .long { display:none }
+    #compact:target .short { display:inline }
+  </style>
+  <defs>
+    <filter id="lift" x="-25%" y="-65%" width="150%" height="230%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="touch" x="-15%" y="-30%" width="130%" height="160%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <filter id="wide" x="-30%" y="-55%" width="160%" height="225%"><feGaussianBlur stdDeviation="13"/></filter>
+    <linearGradient id="tail" x1=".06" y1=".85" x2=".98" y2=".6">
+      <stop stop-color="#c3cba1"/><stop offset=".17" stop-color="#d9dfb7"/>
+      <stop offset=".33" stop-color="#b4c398"/><stop offset=".46" stop-color="#bccaa2"/>
+      <stop offset=".61" stop-color="#8f9f77"/><stop offset=".77" stop-color="#758961"/>
+      <stop offset=".89" stop-color="#91a478"/><stop offset="1" stop-color="#647451"/>
+    </linearGradient>
+    <linearGradient id="lining" x1=".03" y1=".6" x2=".96" y2=".46">
+      <stop stop-color="#9cae85"/><stop offset=".19" stop-color="#bac9a1"/>
+      <stop offset=".38" stop-color="#dee4c0"/><stop offset=".49" stop-color="#e4e8c9"/>
+      <stop offset=".68" stop-color="#becba2"/><stop offset=".88" stop-color="#8fa479"/>
+      <stop offset="1" stop-color="#768959"/>
+    </linearGradient>
+    <linearGradient id="sage" x1=".02" y1=".8" x2=".98" y2=".42">
+      <stop stop-color="#94a47c"/><stop offset=".07" stop-color="#788d63"/>
+      <stop offset=".17" stop-color="#a7b88d"/><stop offset=".245" stop-color="#d4dcb3"/>
+      <stop offset=".32" stop-color="#c2cf9f"/><stop offset=".43" stop-color="#a7bc8d"/>
+      <stop offset=".53" stop-color="#b1c297"/><stop offset=".63" stop-color="#d2dbb1"/>
+      <stop offset=".72" stop-color="#b1c193"/><stop offset=".87" stop-color="#91a378"/>
+      <stop offset=".98" stop-color="#809467"/>
+    </linearGradient>
+    <linearGradient id="far" x1=".07" y1=".38" x2=".97" y2=".55">
+      <stop stop-color="#80956c"/><stop offset=".42" stop-color="#a7bc8e"/>
+      <stop offset=".64" stop-color="#c8d4ab"/><stop offset=".77" stop-color="#a4b88a"/>
+      <stop offset=".9" stop-color="#d7dfb6"/><stop offset="1" stop-color="#bac69f"/>
+    </linearGradient>
+    <linearGradient id="rose" x1=".22" y1=".5" x2=".65" y2=".24">
+      <stop stop-color="#945452"/><stop offset=".2" stop-color="#ae6c66"/>
+      <stop offset=".42" stop-color="#c2867b"/><stop offset=".52" stop-color="#dfa899"/>
+      <stop offset=".63" stop-color="#c68a7e"/><stop offset=".79" stop-color="#a8645e"/>
+      <stop offset="1" stop-color="#8a4f4c"/>
+    </linearGradient>
+    <linearGradient id="pink" x1=".69" y1=".61" x2="1" y2=".55">
+      <stop stop-color="#854745"/><stop offset=".26" stop-color="#985651"/>
+      <stop offset=".5" stop-color="#c1847d"/><stop offset=".68" stop-color="#e0a89b"/>
+      <stop offset=".81" stop-color="#d0988d"/><stop offset="1" stop-color="#bf8179"/>
+    </linearGradient>
+    <!-- The far end rises in one loose wave and settles beyond the right flap. -->
+    <path id="farTail" d="M976 368 C1035 353 1042 314 1099 310 C1156 306 1163 272 1196 281
+      L1192 293 1216 301 C1183 292 1176 326 1119 330 C1062 334 1055 373 996 388Z"/>
+    <clipPath id="beyondMail"><rect x="1075" y="480" width="165" height="210"/></clipPath>
+    <!-- The two ends of this rose ribbon run under the letters. -->
+    <path id="roseBand" d="M843 459 C907 468 923 504 963 511 S1000 541 1045 556
+      S1110 610 1142 612 C1176 614 1183 595 1208 622 L1201 600 1225 594
+      C1200 567 1193 586 1159 584 C1128 586 1108 547 1063 532 C1045 516 1021 495 981 488
+      C941 481 925 445 861 436Z"/>
+    <path id="free" d="M255 632 C299 633 324 606 369 603 S456 597 480 579
+      C492 570 494 553 480 541 L503 561 C517 573 515 590 503 599
+      C479 617 437 620 392 623 S322 655 278 655 L286 640Z"/>
+    <path id="shortEnd" d="M362 641 C388 600 445 604 480 579
+      C492 570 494 553 480 541 L503 561 C517 573 515 590 503 599
+      C468 624 411 620 385 661 L383 638Z"/>
+    <path id="turn" d="M480 541 C441 507 368 545 408 580 L431 600
+      C391 565 464 527 503 561Z"/>
+    <path id="front" d="M408 580 C449 616 518 599 562 568
+      C611 533 632 549 682 518 C715 498 737 476 776 460
+      L799 480 C760 496 738 518 705 538
+      C655 569 634 553 585 588 C541 619 472 636 431 600Z"/>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Far sage end -->
+    <use href="#farTail" x="3" y="6" fill="#59442a" opacity=".15" filter="url(#lift)"/>
+    <use href="#farTail" x="1" y="1.5" fill="#644523" opacity=".19" filter="url(#touch)"/>
+    <use href="#farTail" fill="url(#far)"/>
+    <path d="M978 370 C1037 355 1044 316 1101 312 C1158 308 1165 274 1195 283"
+      stroke="#fffad9" stroke-width="1.6" fill="none" opacity=".65"/>
+    <path d="M996 388 C1055 373 1062 334 1119 330 C1176 326 1183 292 1216 301"
+      stroke="#657b49" opacity=".48" stroke-width="1.2" fill="none"/>
+
+    <g transform="matrix(1 .072 0 1 0 -68.4)">
+      <!-- Rose satin anchored by the carton and pressed under both envelopes -->
+      <use href="#roseBand" x="3" y="6" fill="#6d392e" opacity=".2" filter="url(#lift)"/>
+      <use href="#roseBand" x="1" y="2" fill="#6d392e" opacity=".2" filter="url(#touch)"/>
+      <use href="#roseBand" fill="url(#rose)"/>
+      <use href="#roseBand" fill="url(#pink)" clip-path="url(#beyondMail)"/>
+      <g fill="none">
+        <path d="M859 438 C923 447 939 483 979 490 C1019 497 1043 518 1061 534
+          M1157 586 C1191 588 1198 569 1221 593" stroke="#ffdfc5" opacity=".63" stroke-width="1.55"/>
+        <path d="M843 459 C907 468 923 504 963 511 C1003 518 1000 541 1045 556
+          M1100 595 Q1127 611 1142 612 C1176 614 1183 595 1208 622" stroke="#925145" opacity=".68" stroke-width="1.1"/>
+        <path d="M845 457 C909 466 925 502 965 509 C1005 516 1002 539 1047 554
+          M1102 593 Q1129 609 1144 610 C1178 612 1185 593 1205 616" stroke="#ffdcca" opacity=".52" stroke-width="1.3"/>
+      </g>
+    </g>
+
+    <g id="compact">
+      <!-- Foreground sage satin: flat tail, inside of the loop, near fold -->
+      <g class="long">
+        <use href="#free" fill="#715831" transform="translate(1 2)" opacity=".22" filter="url(#touch)"/>
+        <path d="M370 616 Q409 606 459 616 T570 590 Q613 554 716 516"
+          stroke="#77502f" stroke-width="22" opacity=".14" filter="url(#lift)" fill="none"/>
+        <use href="#free" fill="url(#tail)"/>
+        <g fill="none">
+          <path d="M260 634 C301 635 328 607 371 605 S457 599 482 581 C494 572 496 555 482 543"
+            stroke="#fffbd8" stroke-width="1.65" opacity=".68"/>
+          <path d="M278 655 C322 655 347 626 392 623 S479 617 503 599 C515 590 517 573 503 561"
+            stroke="#738552" opacity=".72" stroke-width="1.15"/>
+          <path d="M281 653 C320 653 345 624 390 621 S477 615 501 597 C513 588 515 571 501 559"
+            stroke="#fffbd8" opacity=".48" stroke-width="1.3"/>
+        </g>
+      </g>
+      <g class="short">
+        <use href="#shortEnd" x="2" y="3" fill="#705437" opacity=".25" filter="url(#touch)"/>
+        <use href="#shortEnd" fill="url(#tail)"/>
+        <path d="M366 640 C390 602 447 606 482 581 C494 572 496 555 482 543"
+          stroke="#fffbd8" opacity=".7" stroke-width="1.75" fill="none"/>
+        <path d="M385 661 C411 620 468 624 503 599 C515 590 517 573 503 561"
+          stroke="#738552" opacity=".7" stroke-width="1.4" fill="none"/>
+      </g>
+      <path d="M410 602 Q443 615 490 598" stroke="#465a2c" opacity=".29" fill="none" stroke-width="12" filter="url(#lift)"/>
+      <use href="#turn" fill="url(#lining)" stroke="url(#lining)" stroke-width=".65"/>
+      <path d="M480 541 C441 507 368 545 408 580" fill="none" stroke="#869968" opacity=".63" stroke-width="1"/>
+      <path d="M482 543 C443 509 370 547 410 582 M500 558 C461 524 388 562 428 597"
+        stroke="#fffbdc" opacity=".7" fill="none" stroke-width="1.5"/>
+      <path d="M503 561 C464 527 391 565 431 600" fill="none" stroke="#657a47" opacity=".73" stroke-width="1.2"/>
+      <use href="#front" transform="translate(1.4 2.1)" fill="#806439" filter="url(#touch)" opacity=".22"/>
+      <use href="#front" fill="url(#sage)" stroke="url(#sage)" stroke-width=".55"/>
+      <g fill="none">
+        <path d="M408 580 C449 616 518 599 562 568 C611 533 632 549 682 518 C715 498 737 476 776 460"
+          stroke="#8a9d70" opacity=".62" stroke-width="1"/>
+        <path d="M410 582 C451 618 520 601 564 570 C613 535 634 551 684 520 C717 500 739 478 778 462"
+          stroke="#fff8db" opacity=".76" stroke-width="1.45"/>
+        <path d="M431 600 C472 636 541 619 585 588 C634 553 655 569 705 538 C738 518 760 496 799 480"
+          stroke="#657a47" opacity=".7" stroke-width="1.15"/>
+        <path d="M429 598 C470 634 539 617 583 586 C632 551 653 567 703 536 C736 516 758 494 797 478"
+          stroke="#fffbd6" opacity=".59" stroke-width="1.45"/>
+      </g>
+    </g>
+    <!-- Keep the shadow on the original box perimeter after foreshortening. -->
+    <g transform="translate(0 477) scale(1 1.360544) translate(0 -477)">
+      <path d="M666 451 L859 371 1057 439 Q1047 458 1037 472 L868 564 811 549Z"
+        fill="#774224" opacity=".21" filter="url(#wide)"/>
+      <path d="M669 451 L859 370 1043 441 Q996 479 853 552 Q740 510 669 451Z"
+        fill="#693418" opacity=".24" filter="url(#lift)"/>
+      <path d="M671 450 L856 532 1042 438 1040 443 849 548 673 459Z" fill="#633b20" opacity=".25" filter="url(#touch)"/>
+    </g>
+  </g>
+</svg>

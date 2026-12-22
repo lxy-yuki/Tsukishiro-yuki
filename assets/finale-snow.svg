@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="#fff3d4">
+  <defs>
+    <radialGradient id="glint">
+      <stop stop-color="#fffad3"/>
+      <stop offset=".16" stop-color="#ffde7d" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#eb8d35" stop-opacity="0"/>
+    </radialGradient>
+    <g id="flake">
+      <circle r="14" fill="url(#glint)"/>
+      <path d="M0-6 1-1 6 0 1 1 0 6-1 1-6 0-1-1Z"/>
+    </g>
+    <g id="snow">
+      <circle cx="15" cy="38" r="1.8"/><circle cx="54" cy="145" r="1"/>
+      <circle cx="146" cy="11" r="1.2"/><circle cx="164" cy="123" r="2.4"/>
+      <circle cx="215" cy="57" r="1.6"/><circle cx="97" cy="72" r="1"/>
+      <circle cx="194" cy="163" r=".85"/><circle cx="82" cy="184" r="1.2"/>
+      <circle cx="179" cy="218" r="2"/><circle cx="7" cy="215" r="1.4"/>
+    </g>
+  </defs>
+  <use href="#snow"/><use href="#snow" transform="translate(480 240) rotate(180)" opacity=".7"/>
+  <use href="#snow" transform="translate(0 480) rotate(-90)" opacity=".58"/>
+  <use href="#snow" transform="translate(480 240) rotate(90)" opacity=".85"/>
+  <use href="#flake" x="225" y="98"/>
+  <use href="#flake" x="391" y="334"/>
+  <use href="#flake" transform="translate(69 353) scale(.64)"/>
+</svg>

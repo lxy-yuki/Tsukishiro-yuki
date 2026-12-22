@@ -1,0 +1,76 @@
+/* The three present drawings share a 1152 × 648 coordinate space.
+   The interactive 760 × 600 gift area begins at (517.63,106.01) and
+   occupies 574.76 × 453.72 of that space. Match it without a second tilt. */
+.gift-scene {
+  width: min(102%, max(450px, 88.7svh));
+  justify-self: center;
+  margin-right: .65%;
+}
+.present-page .stationery {
+  width: 200.43%;
+  aspect-ratio: 16 / 9;
+  left: -90.06%;
+  top: -23.365%;
+}
+.present-page .stationery::before {
+  background-image: url("assets/present-table.svg");
+}
+.puzzle-page .stationery::before {
+  background-image: url("assets/present-table.svg?v=4#paper");
+}
+.gift-scene .gift-box { filter: none; }
+.gift-scene[data-preview] .gift-box { filter: blur(4px) saturate(.72); }
+
+/* The empty carton in present0.2 sits exactly over the full one. */
+.gift-scene.box-preview .gift-preview { transform: none; filter: none; }
+.gift-scene.box-preview .stationery::before { opacity: 1; }
+
+/* Allow for the ribbon that extends almost half a box width to the left.
+   The illustration stays clear of the story panel and the screen edges. */
+.detail-scene { width: 75%; left: 19.4%; }
+.gift-detail[data-gift="9"] .detail-gift {
+  /* Same crop as GIFT_ART[0], aligned with the other eight detail scenes. */
+  width: 85.8553%;
+  height: 87.1875%;
+  top: 5.625%;
+  left: 49.4737%;
+}
+
+/* The envelope graphic and its clickable silhouette use the same rectangle. */
+.gift-scene .puzzle-link, .puzzle-page .puzzle-envelope {
+  left: 76.5625%;
+  top: 69.4444%;
+  width: 21.2674%;
+  translate: none;
+  transform: none;
+  filter: none;
+  clip-path: polygon(0 56%, 42% 0, 62% 6%, 100% 32%, 52% 100%, 9% 69%);
+}
+.gift-scene .puzzle-link:is(:hover, :focus-visible) { filter: brightness(1.07); }
+.gift-scene .puzzle-link:focus-visible { clip-path: none; }
+
+@media (min-width:661px) and (max-width:900px) {
+  .gift-scene { margin-top: min(10vw, 84px); }
+  .present-intro { margin-bottom: 2.5rem; }
+}
+@media (min-width:661px) and (max-width:750px) {
+  .present-intro { margin-bottom: 5.5rem; }
+}
+@media (max-width:660px) {
+  .detail-scene { width: 68%; left: 13.25%; }
+  /* Centre the complete illustration, including the long left ribbon end. */
+  .gift-scene {
+    width: min(69.5%, 52svh);
+    margin: 1.1rem auto 3.5rem;
+    left: min(13.5%, 10svh);
+  }
+}
+
+/* Put the worksheet's puzzle label inside the clickable envelope. */
+.gift-scene .puzzle-link span {
+  top:58%; left:48%; right:auto;
+  transform:translate(-50%,-50%) rotate(-11deg);
+  font:italic 600 clamp(10px,1.26vw,20px)/1.15 Georgia,serif;
+  padding:.08em .36em;
+}
+

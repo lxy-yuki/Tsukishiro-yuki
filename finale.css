@@ -1,0 +1,213 @@
+/* Full-screen music card. Its transparent first frame still shows the live grid. */
+html:has(#finale[open]) { overflow:hidden; }
+.puzzle-page:has(#finale[open]) #puzzle-result { visibility:hidden; }
+#finale {
+  --ivory:#fff3d9;
+  --foil:#f5ce82;
+  --script:"Ink Free","Segoe Print","Bradley Hand","Kaiti SC",cursive;
+  --writing:"KaiTi","Kaiti SC","STKaiti","Songti SC",SimSun,serif;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--ivory);
+  overscroll-behavior:contain;
+  isolation:isolate;
+}
+#finale[open] { display:flex; flex-direction:column; }
+#finale::backdrop { background:transparent; }
+#finale :focus-visible { outline:2px solid var(--foil); outline-offset:4px; }
+.winter-night {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 48% 42%,#376149 0,transparent 59%),
+    radial-gradient(ellipse at 10% 0,#69592f55,transparent 37%),
+    radial-gradient(ellipse at 90% 93%,#7144234d,transparent 37%),
+    #041e1b;
+}
+.winter-night::before,.winter-night::after {
+  content:"";
+  position:absolute;
+  inset:-480px -20px 0;
+  background:url("assets/finale-snow.svg") repeat;
+  opacity:.66;
+}
+.winter-night::after {
+  top:-730px;
+  opacity:.42;
+  background-size:730px 730px;
+  background-position:53px 310px;
+  filter:blur(1.5px);
+}
+.finale-tools {
+  position:absolute;
+  z-index:2;
+  inset:max(15px,env(safe-area-inset-top)) 2.8vw auto;
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,2vw,34px);
+}
+.finale-tools button {
+  display:flex;
+  align-items:center;
+  gap:.45em;
+  padding:.5em .25em;
+  font-size:clamp(.87rem,1.1vw,1.05rem);
+  color:#ffe8bd;
+  border:0;
+  background:none;
+  min-height:42px;
+}
+.finale-tools button:hover { color:white; }
+.finale-tools button > svg,#finale-next svg {
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:1.65;
+  width:1.2em;
+}
+#close-finale { margin-right:auto; }
+#replay-finale svg { width:1.08em; }
+.opening #replay-finale svg { display:none; }
+.finale-content {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:auto 0;
+  padding:64px 0 max(24px,env(safe-area-inset-bottom));
+  gap:clamp(16px,3svh,34px);
+}
+#finale-title {
+  display:flex;
+  align-items:center;
+  gap:1.1em;
+  margin:0;
+  color:var(--ivory);
+  font:normal clamp(18px,2.7svh,28px)/1.35 var(--serif);
+  letter-spacing:.25em;
+  text-indent:.25em;
+  outline:none !important;
+}
+#finale-title::before,#finale-title::after {
+  content:"✦ ✦ ✦ ✦";
+  color:var(--foil);
+  font:normal .7em Georgia,serif;
+  letter-spacing:.26em;
+  text-shadow:0 0 12px #ffd87699;
+}
+.finale-actions { text-align:center; }
+#finale-missing {
+  max-width:90vw;
+  margin:0 auto .7em;
+  color:#ffebc6;
+  font-size:.94rem;
+}
+#finale-next {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.86em;
+  padding:.65em 1.6em;
+  border-radius:5px;
+  font-size:clamp(.98rem,1.2vw,1.19rem);
+  letter-spacing:.07em;
+  text-decoration:none;
+  color:#163c2d;
+  border:3px double #a77941;
+  outline:1px solid #edcc8b;
+  background:linear-gradient(150deg,#fff6d6,#f1ce91);
+  box-shadow:0 5px 16px #03130d88;
+  transition:transform .2s, filter .2s;
+}
+#finale-next svg:first-child { width:1.45em; }
+#finale-next:hover { transform:translateY(-2px); filter:brightness(1.09); }
+
+@media (prefers-reduced-motion:no-preference) {
+  #finale[open] .winter-night::before { animation:snowfall 21s linear infinite; }
+  #finale[open] .winter-night::after { animation:near-snow 24s linear infinite; }
+  @keyframes snowfall { 50% { transform:translate(16px,240px); } to { transform:translateY(480px); } }
+  @keyframes near-snow { 50% { transform:translate(-18px,365px); } to { transform:translateY(730px); } }
+}
+
+/* One sheet, with enough room for the full 6.0 message at any text size. */
+.keepsake {
+  position:relative;
+  width:min(91vw,43rem);
+  padding:clamp(22px,4svh,38px) clamp(24px,6vw,62px) clamp(28px,5svh,48px);
+  color:#233f31;
+  text-align:center;
+  font-family:var(--writing);
+}
+.letter-paper {
+  position:absolute;
+  inset:0;
+  border:1px solid #eac58b;
+  border-radius:6px;
+  background:radial-gradient(ellipse at top,#fffbed,#fff1d9 68%,#f9e1b9);
+  box-shadow:0 2px #d9b98c,0 4px #f5dcac,0 6px #883526,0 18px 42px #0007;
+  pointer-events:none;
+}
+.letter-paper::before,.letter-paper::after {
+  content:"";position:absolute;inset:9px;
+  border:1px solid #ba894e93;
+}
+.letter-paper::after { inset:13px; border-color:#ba894e55; }
+.wish {
+  position:relative;
+  display:flex;
+  width:max-content;
+  margin:0 auto;
+  white-space:pre;
+  font:600 clamp(22px,8vw,46px)/1.13 var(--script);
+  letter-spacing:-.035em;
+}
+.wish span:first-child { margin-right:.32em; }
+.wish span:last-child { color:#a03428; }
+.letter-copy { position:relative; }
+.pen-stroke {
+  display:block; width:min(64vw,350px); margin:-.25rem auto 0;
+  stroke:#ac4232; stroke-width:2.3; stroke-linejoin:round;
+  stroke-linecap:round; stroke-dasharray:1; fill:none;
+}
+#finale-answer {
+  margin:0 auto .55em; font:normal clamp(22px,4.5vw,30px)/1.3 var(--writing);
+  letter-spacing:.16em; color:#8e2e22;
+}
+.afterthought {
+  font-size:clamp(16px,2.48svh,21px); line-height:1.78;
+  text-align:justify; overflow-wrap:anywhere;
+}
+.afterthought p { margin:0; }
+.afterthought p+p { margin-top:.64em; }
+.afterthought .signoff { text-align:right; font-size:1.32em; letter-spacing:.12em; color:#8e2e22; }
+#ending-discussion { color:#893425; text-underline-offset:.22em; }
+#finale #ending-discussion:focus-visible {outline-color:#893425;}
+#finale.opening .letter-copy {pointer-events:none;}
+@media(max-width:740px), (max-height:710px) {
+  .finale-tools { top:max(6px,env(safe-area-inset-top)); }
+  .finale-content { padding-top:max(56px,calc(49px + env(safe-area-inset-top))); gap:15px; }
+  #finale-title { font-size:16px; gap:.55em; }
+  #finale-title::before,#finale-title::after { font-size:.59em;letter-spacing:.09em; }
+  .afterthought {font-size:16px;line-height:1.65;}
+  .afterthought p:nth-child(2) {text-wrap:balance;text-align:left;}
+  #finale-next {font-size:15px;padding:.5em 1em;}
+}
+@media(max-height:620px) and (orientation:portrait) {
+  .finale-content {gap:12px;padding-block:53px 8px;}
+  .keepsake {width:94vw;padding:18px 21px;}
+  .afterthought {font-size:15px;line-height:1.55;}
+  .afterthought p+p {margin-top:.45em;}
+}
+@media(prefers-reduced-motion:reduce) {#replay-finale {display:none;}}
+

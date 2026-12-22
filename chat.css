@@ -1,0 +1,50 @@
+/* The opaque window and all controls sit above both layers of snow. */
+.chat-page {
+  background:radial-gradient(ellipse at 15% 20%,#f8f0df,transparent 67%),#e5e5d9;
+}
+.chat-stage { position:relative; }
+.chat-snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+.chat-snow::before,.chat-snow::after {
+  position:absolute;
+  content:"";
+  inset:-420px -40px 0;
+  background:url("assets/chat-snow.svg") repeat;
+  animation:chat-fall 15s linear infinite;
+}
+.chat-snow::after {
+  top:-294px;
+  background-size:294px;
+  background-position:110px 60px;
+  opacity:.63;
+  animation:chat-drift 20s linear infinite;
+}
+@keyframes chat-fall {
+  50% { transform:translate3d(29px,210px,0); }
+  to { transform:translate3d(0,420px,0); }
+}
+@keyframes chat-drift {
+  50% { transform:translate3d(-22px,147px,0); }
+  to { transform:translate3d(0,294px,0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .chat-snow::before,.chat-snow::after {animation:none;}
+}
+.chat-header {
+  display:flex; align-items:center; justify-content:flex-end;
+  gap:10px; padding:6px 2%; height:auto; min-height:clamp(49px,7svh,66px);
+  color:#ffeed3;
+}
+#clear-errors {
+  display:inline-flex; flex:none; align-items:center; justify-content:center;
+  gap:.45em; min-height:35px; padding:.28em .78em; color:#fff5dc;
+  background:#5a0d112b; border:1px solid #eac99d9c; border-radius:6px;
+  font-size:.88rem;
+}
+#clear-errors svg { width:1.12em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; }
+#clear-errors:enabled:hover {color:#71181c;background:#ffeed3;}
+#clear-errors:disabled {opacity:.72; cursor:default;}
+#clear-errors:focus-visible {outline:2px solid #feeaaf;outline-offset:2px;}
+@media(max-width:660px) {
+  .chat-header {padding:6px 10px;}
+  #clear-errors {font-size:.78rem;padding:.34em .5em;}
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420" fill="#fff">
+  <defs>
+    <path id="arm" d="M0 0V-14M-5-10 0-6 5-10M-3-14 0-11 3-14"/>
+    <g id="flake" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    </g>
+  </defs>
+  <use href="#flake" transform="translate(47 66) rotate(14) scale(.84)"/>
+  <use href="#flake" transform="translate(189 169) rotate(-20) scale(1.14)"/>
+  <use href="#flake" transform="translate(338 31) rotate(4) scale(.67)"/>
+  <use href="#flake" transform="translate(89 325) rotate(-4)"/>
+  <use href="#flake" transform="translate(291 274) rotate(32) scale(.72)"/>
+  <use href="#flake" transform="translate(379 372) rotate(10) scale(.9)"/>
+  <g stroke="#fff" stroke-linecap="round">
+    <path stroke-width="5" d="M155 59h.1M52 210h.1M227 320h.1M380 170h.1M258 73h.1M135 373h.1"/>
+    <path stroke-width="3" d="M18 138h.1M198 15h.1M244 202h.1M309 122h.1M16 338h.1M102 130h.1M363 291h.1M177 276h.1M267 405h.1M409 48h.1M81 396h.1"/>
+  </g>
+</svg>

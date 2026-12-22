@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="330" viewBox="944 485 275 165">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#fffdf1"/><stop offset="1" stop-color="#fae6c3"/>
+    </linearGradient>
+    <linearGradient id="pine" x1=".15" y1=".1" x2=".68" y2="1">
+      <stop stop-color="#3a9038"/><stop offset=".45" stop-color="#237a2e"/><stop offset="1" stop-color="#105224"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".1" y1="0" x2=".6" y2="1">
+      <stop stop-color="#2a882e"/><stop offset="1" stop-color="#095220"/>
+    </linearGradient>
+    <linearGradient id="flap" x1=".6" y1="0" x2=".32" y2=".92">
+      <stop stop-color="#298436"/><stop offset=".55" stop-color="#197025"/><stop offset="1" stop-color="#136222"/>
+    </linearGradient>
+    <radialGradient id="wax" cx=".36" cy=".2" r=".85">
+      <stop stop-color="#e67b63"/><stop offset=".62" stop-color="#bb4334"/><stop offset="1" stop-color="#8f2925"/>
+    </radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- The cream envelope projects to the left of the green one. -->
+    <path d="M951 573 Q995 534 1055 494 L1160 520 1058 612 952 578Z" fill="#bd9e75"/>
+    <path d="M951 573 Q1006 526 1055 491 Q1104 502 1161 520 L1053 605Z" fill="url(#paper)" stroke="#dfc597" stroke-width="1.8"/>
+    <path d="M951 573 L1055 491 1041 556Z" fill="#fffae8"/>
+    <path d="M963 565 Q999 533 1054 494 L1104 506" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <path d="M956 573 L1049 551 1055 495" fill="none" stroke="#d8b987" stroke-width="1.6"/>
+    <path d="M970 567 L1041 550 M1056 508 L1059 496" stroke="#fff7d8" stroke-width="1.4"/>
+    <path d="M980 582 L1097 502 1152 518 1064 602Z" fill="#ad9467" opacity=".21"/>
+    <!-- The paper edges share the two directions of the box on the table. -->
+    <path d="M980 595 L1113 501 1208 540 1208 546 Q1147 596 1088 644 L982 602Z" fill="#073d1e" stroke="#15481f" stroke-width="1.4"/>
+    <path d="M982 599 L1087 640 1206 543" stroke="#69a355" stroke-width="1.5" fill="none"/>
+    <path d="M981 595 Q1054 545 1114 499 L1208 540 Q1142 593 1086 638Z" fill="url(#pine)" stroke="#105523" stroke-width="2"/>
+    <path d="M981 595 L1086 638 1096 557Z" fill="#237939"/>
+    <path d="M1114 499 L1208 540 1092 565Z" fill="#146127"/>
+    <path d="M1086 638 Q1146 590 1208 540 L1095 552Z" fill="url(#fold)" stroke="#154a1c" stroke-width="1.6"/>
+    <path d="M1090 631 L1097 555 1198 540" stroke="#62a74d" fill="none" stroke-width="1.5" opacity=".76"/>
+    <path d="M983 595 L1115 501 Q1112 550 1104 564 Q1074 575 983 598Z" fill="#0d431b" opacity=".6"/>
+    <path d="M981 595 Q1044 548 1114 499 Q1109 541 1100 559 Q1063 573 981 595Z" fill="url(#flap)" stroke="#114c21" stroke-width="2"/>
+    <path d="M992 588 Q1047 546 1114 501 L1200 538" stroke="#62a14b" fill="none" stroke-width="2" opacity=".8"/>
+    <path d="M999 587 Q1066 568 1097 556 Q1105 533 1112 506" stroke="#b8d584" stroke-width="1.5" opacity=".82" fill="none"/>
+    <path d="M992 599 L1086 636 1117 611" fill="none" stroke="#70a45c" stroke-width="1.55" opacity=".75"/>
+    <path d="M1000 601 L1080 632 M1158 577 L1202 542" fill="none" stroke="#8ab466" stroke-width="1.1" opacity=".62"/>
+    <g transform="translate(1099 557) rotate(-14) scale(1 .76)">
+      <ellipse cy="3" rx="15" ry="14" fill="#0c401b" opacity=".55"/>
+      <path d="M-14 0Q-15-8-10-11Q-6-15 1-14Q8-16 12-9Q17-4 14 3Q14 10 7 13Q-2 17-9 12Q-15 9-14 0" fill="url(#wax)" stroke="#883227" stroke-width="1.1"/>
+      <circle r="10.6" fill="#ad382e" stroke="#f38e67" stroke-width="1.25"/>
+      <path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5" stroke="#ffda91" stroke-width="1.65"/>
+      <path d="M-11-7Q-7-14 1-12" stroke="#ffc297" fill="none" stroke-width="1.8"/>
+    </g>
+  </g>
+</svg>
