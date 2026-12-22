@@ -160,7 +160,6 @@ html:has(#finale[open]) { overflow:hidden; }
 .wish-pinyin {display:flex;}
 .wish-pinyin > span:last-child {color:#ffb963;}
 .wish-hanzi {position:absolute;inset:0;width:82%;height:100%;overflow:visible;opacity:0;color:inherit;}
-.wish-hanzi path {fill:none;stroke:currentColor;stroke-width:.06em;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
 .wish.is-chinese .wish-pinyin {opacity:0;}
 .wish.is-chinese .wish-hanzi {opacity:1;}
 .letter-copy { position:relative; }

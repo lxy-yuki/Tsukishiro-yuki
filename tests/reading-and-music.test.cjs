@@ -81,6 +81,16 @@ test("chat paragraphs preserve emphasis and untrusted markup remains plain text"
   assert.equal(target.find("img").length,0);
 });
 
+test("the Christmas greeting keeps its text reply and uses the supplied photo1 for the image reply", () => {
+  const context = copyPage();
+  run(context,"search.js");
+  const reply = vm.runInContext('lookup("圣诞快乐")',context);
+  assert.equal(reply.code,"*");
+  assert.equal(reply.reply,"哦，谢谢！！我们收到了！圣诞快乐！");
+  assert.equal(reply.photo,"image/photo1.jpg");
+  assert.ok(fs.existsSync(path.join(root,reply.photo)));
+});
+
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
 function musicWorld() {
   const store = new Map(), channels = [];

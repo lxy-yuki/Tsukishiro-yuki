@@ -10,7 +10,7 @@ function endingPage({reduced=false,sound=false}={}) {
   const tones=[], gains=[];
   class AudioContext {
     constructor(){this.currentTime=10;this.state="running";this.destination={};}
-    createGain(){const node={peak:0,gain:{setValueAtTime(){},linearRampToValueAtTime(value){node.peak=value;},exponentialRampToValueAtTime(){}},connect(other){return other;},disconnect(){this.disconnected=true;}};gains.push(node);return node;}
+    createGain(){const node={peak:0,events:[],gain:{setValueAtTime(value,time){node.events.push({type:"set",value,time});},linearRampToValueAtTime(value,time){node.peak=value;node.events.push({type:"ramp",value,time});},exponentialRampToValueAtTime(){}},connect(other){return other;},disconnect(){this.disconnected=true;}};gains.push(node);return node;}
     createOscillator(){const tone={frequency:{value:0},connect(other){return other;},start(time){this.startAt=time;},stop(time){this.stopAt=time;}};tones.push(tone);return tone;}
   }
   class Element {
@@ -123,6 +123,32 @@ test("two separate clicks change only the phrase, then fade it before showing bo
   assert.ok(!html.includes('id="finale-answer"'));
   assert.ok(html.includes('class="pen-stroke"'));
   assert.ok(html.includes("M8 23Q126 5 325 12"));
+});
+
+test("the first translation click replays the original first-half audio and respects mute",()=>{
+  for(const reduced of [false,true]) {
+    const page=endingPage({sound:true,reduced});page.open();
+    if(!reduced)page.skip();
+    const original=page.tones.slice();
+    assert.equal(original.length,28);
+    page.click();
+    const excerpt=page.tones.slice(28);
+    assert.equal(excerpt.length,20);
+    excerpt.forEach((tone,index)=>{
+      assert.equal(tone.frequency.value,original[index].frequency.value);
+      assert.equal(tone.startAt,original[index].startAt);
+      assert.equal(tone.stopAt,Math.min(original[index].stopAt,12.525));
+    });
+    const mix=page.gains[29];
+    assert.deepEqual(mix.events.at(-1),{type:"ramp",value:0,time:12.525});
+    assert.equal(page.gains[0].disconnected,undefined);
+    page.click();
+    assert.equal(page.tones.length,48);
+    page.element("#close-finale").onclick();
+    assert.equal(mix.disconnected,true);
+  }
+  const muted=endingPage();muted.open();muted.skip();muted.click();
+  assert.equal(muted.tones.length,0);
 });
 
 test("the hidden pinyin continues to reserve its width and replay cancels a pending translation",()=>{

@@ -14,7 +14,7 @@ const finale = (() => {
   let sources = [];
   let animations = [];
   let generation = 0;
-  let audio, chimes;
+  let audio, chimes, translationChimes;
 
   function setNext() {
     find("#finale-next").href = "present.html";
@@ -25,6 +25,8 @@ const finale = (() => {
   function hush() {
     chimes?.disconnect();
     chimes = null;
+    translationChimes?.disconnect();
+    translationChimes = null;
   }
   function playChimes() {
     hush();
@@ -60,6 +62,47 @@ const finale = (() => {
     } catch {
       // A browser can disallow audio even after a button press.
       hush();
+    }
+  }
+
+  // Replay the first half of the original 5.05-second phrase on the translation click.
+  function playTranslationChimes() {
+    if (!window.AudioContext || !effectsEnabled || document.hidden) return;
+    try {
+      audio ??= new AudioContext();
+      if (audio.state === "suspended") audio.resume().catch(() => {});
+      translationChimes?.disconnect();
+      const mix = audio.createGain();
+      translationChimes = mix;
+      mix.connect(audio.destination);
+      const start = audio.currentTime;
+      const half = (3.5 + 1.55) / 2;
+      // Fade only the end of this excerpt, avoiding a hard audio cut.
+      mix.gain.setValueAtTime(1, start);
+      mix.gain.setValueAtTime(1, start + half - .08);
+      mix.gain.linearRampToValueAtTime(0, start + half);
+      const notes = [
+        ...[74, 78, 81, 86, 85, 81, 78, 76].map((midi, index) => [.105 * index, midi, .032]),
+        [1.02, 81, .045], [2.08, 86, .05],
+      ];
+      for (const [delay, midi, volume] of notes) {
+        const time = start + delay;
+        const hz = 440 * 2 ** ((midi - 69) / 12);
+        for (const [ratio, level, duration] of [[1, volume, 1.55], [2.01, volume * .2, .42]]) {
+          const bell = audio.createOscillator();
+          const envelope = audio.createGain();
+          bell.frequency.value = hz * ratio;
+          envelope.gain.setValueAtTime(0, time);
+          envelope.gain.linearRampToValueAtTime(level, time + .012);
+          envelope.gain.exponentialRampToValueAtTime(.0001, time + duration);
+          bell.connect(envelope).connect(mix);
+          bell.start(time);
+          bell.stop(Math.min(time + duration, start + half));
+        }
+      }
+    } catch {
+      translationChimes?.disconnect();
+      translationChimes = null;
     }
   }
 
@@ -158,6 +201,7 @@ const finale = (() => {
   function advance() {
     if (dialog.dataset.stage === "pinyin") {
       dialog.dataset.stage = "translating";
+      playTranslationChimes();
       const finish = () => {
         wish.classList.add("is-chinese");
         cancelAnimations();
