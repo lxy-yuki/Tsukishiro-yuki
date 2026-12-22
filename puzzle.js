@@ -1,5 +1,5 @@
 if (!progress.opened) {
-  location.replace("index.html#envelope");
+  location.replace("present.html#envelope");
 } else {
   createCrossword();
 }

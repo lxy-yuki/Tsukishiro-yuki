@@ -14,7 +14,7 @@ const finale = (() => {
     const missing = find("#finale-missing");
     missing.hidden = !reminder;
     missing.textContent = reminder;
-    find("#finale-next").href = reminder ? "index.html" : "index.html#gift-9";
+    find("#finale-next").href = reminder ? "present.html" : "present.html#gift-9";
     find("#finale-next span").textContent = reminder ? "返回礼物箱" : "查看 09 号纸箱";
   }
 
