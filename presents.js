@@ -156,7 +156,7 @@ function render() {
     const [story,clue]=MEMORIES[id];
     $("#memory-title").textContent=gift.name;
     $("#memory-number").textContent="回忆  /  "+numberOf(id);
-    $("#memory-copy").textContent=story;
+    CopyText.memory($("#memory-copy"),story);
     $("#memory-hint").hidden=!clue;
     $("#memory-hint").textContent=clue ? hintText("字谜 "+numberOf(id)+" · "+clue) : "";
     $("#memory-title").focus({preventScroll:true});
@@ -167,7 +167,7 @@ function render() {
   $("#detail-return").setAttribute("aria-label",gift.name+"，点击返回礼物箱");
   $("#detail-title").textContent=gift.name;
   $("#detail-number").textContent="物品  /  "+numberOf(id);
-  $("#detail-description").textContent=gift.description;
+  CopyText.inline($("#detail-description"),gift.description);
   $("#detail-description").scrollTop=0;
   setExpanded(false);
   $("#riddle-title").textContent="谜题"+numberOf(id);

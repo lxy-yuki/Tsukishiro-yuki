@@ -3,6 +3,9 @@
   background:radial-gradient(ellipse at 15% 20%,#f8f0df,transparent 67%),#e5e5d9;
 }
 .chat-stage { position:relative; }
+.chat-message.reply .chat-copy p + p {margin-top:.85em;}
+.chat-message.reply .chat-copy {line-height:1.85;}
+.chat-reply-code {display:block;margin:.65em 0 -.2em;text-align:right;color:#725e40;font-size:.75rem;line-height:1.4;letter-spacing:.04em;}
 .chat-snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
 .chat-snow::before,.chat-snow::after {
   position:absolute;

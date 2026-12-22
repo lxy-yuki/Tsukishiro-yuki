@@ -14,4 +14,7 @@ if (FORUM_DISCUSSION_URL) {
 const warning = document.querySelector("#sound-warning");
 document.querySelector("#start-game").addEventListener("click", () => warning.showModal());
 warning.querySelector(".dialog-close").addEventListener("click", () => warning.close());
-warning.querySelector("a").addEventListener("click", () => warning.close());
+warning.querySelector("a").addEventListener("click", () => {
+  MusicState.start();
+  warning.close();
+});

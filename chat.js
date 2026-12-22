@@ -19,9 +19,18 @@ function messageNode(event) {
     photo.src = event.photo;
     message.append(photo);
   } else {
-    const copy = document.createElement("p");
-    copy.textContent = event.text;
+    const copy = document.createElement(event.style === "reply" ? "div" : "p");
+    copy.className = "chat-copy";
+    if (event.style === "reply") CopyText.paragraphs(copy, event.text);
+    else copy.textContent = CopyText.display(event.text);
     message.append(copy);
+  }
+  if (event.code) {
+    const code = document.createElement("small");
+    code.className = "chat-reply-code";
+    code.textContent = event.code;
+    code.setAttribute("aria-label", "线索编号 " + event.code);
+    message.append(code);
   }
   return message;
 }
@@ -37,8 +46,8 @@ function render(scrollToEnd = false) {
     if (!entry) hasErrors = true;
     events.push({ at, key:id+"-q", style:"outgoing", text:query });
     events.push({ at:at+delay, key:id+"-a", style:"reply",
-      text:entry?.reply ?? "未查询到相关信息，请尝试输入其他内容。" });
-    if (entry?.photo) events.push({ at:at+2*delay, key:id+"-p", style:"reply", photo:entry.photo });
+      text:entry?.reply ?? "未查询到相关信息，请尝试输入其他内容。", code:entry?.code });
+    if (entry?.photo) events.push({ at:at+2*delay, key:id+"-p", style:"reply", photo:entry.photo, code:entry.code });
   }
   clearErrors.disabled = !hasErrors;
   const now = Date.now();

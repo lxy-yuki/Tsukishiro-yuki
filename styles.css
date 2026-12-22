@@ -834,7 +834,17 @@ a { color: inherit; }
 .memory-paper {width:min(100%,46rem);min-width:0;}
 .memory-paper small {color:#825927;letter-spacing:.23em;}
 .memory-paper h2,.paper-dialog h2 {margin:.25rem 0;font:700 clamp(1.5rem,3vw,2.1rem)/1.5 var(--serif);letter-spacing:.06em;}
-#memory-copy {text-align:left;margin:1.5rem 0;line-height:2.2; background:repeating-linear-gradient(transparent 0 calc(2.2em - 1px),#9f784133 calc(2.2em - 1px) 2.2em);}
+#memory-copy {text-align:left;margin:1.5rem 0;line-height:1.95;white-space:normal;background:none;}
+.memory-section {padding:1rem 1.15rem;border:1px solid #c9d6bf;border-radius:7px;background:#f2f6e9;}
+.memory-section + .memory-section {margin-top:1.2rem;}
+.memory-section h3 {margin:0 0 .8em;font:700 1.02em/1.6 var(--sans);color:#33523c;}
+.memory-section p {margin:0;overflow-wrap:anywhere;}
+.memory-section p + p {margin-top:.65em;}
+.memory-narrative {font-family:"KaiTi","STKaiti","楷体",var(--serif);font-size:1.08rem;}
+.memory-narrative p {text-indent:2em;}
+.memory-dialogue {background:#fff8ec;border-color:#ddcdb5;font-family:var(--sans);font-size:.96rem;}
+.memory-dialogue p {text-indent:0;}
+em {font-style:italic;font-synthesis:style;}
 .memory-paper .text-button {margin:.65rem 0 .65rem 1.1rem;font-size:.9rem;}
 .memory-paper .hint,.paper-dialog .hint,#cross-hint {color:#776348;}
 .memory-paper .hint {margin-bottom:1.55rem;}

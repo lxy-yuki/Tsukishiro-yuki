@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7ebd6">
   <title>Missing Christmas · 圣诞礼物箱</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="home-table.css?v=7">
   <script src="content.js?v=6" defer></script>
+  <script src="copy-format-data.js?v=1" defer></script>
+  <script src="copy-format.js?v=1" defer></script>
+  <script src="music-state.js?v=1" defer></script>
   <script src="temporary-content.js?v=6" defer></script>
   <script src="progress.js?v=4" defer></script>
-  <script src="music.js?v=8" defer></script>
+  <script src="music.js?v=9" defer></script>
   <script src="gift-art.js" defer></script>
-  <script src="presents.js" defer></script>
+  <script src="presents.js?v=2" defer></script>
 </head>
 <body class="game-page present-page">
   <main class="present-stage">
@@ -85,7 +88,7 @@
         <div class="ornament" aria-hidden="true"><span class="ornament-star"></span></div>
         <small id="memory-number"></small>
         <h2 id="memory-title" tabindex="-1"></h2>
-        <p id="memory-copy"></p>
+        <div id="memory-copy"></div>
         <p class="hint" id="memory-hint"></p>
         <button id="memory-back" class="action" type="button">返回物品</button>
         <button id="memory-home" class="text-button" type="button">返回礼物箱</button>

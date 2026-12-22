@@ -165,7 +165,18 @@ function createCrossword() {
     rowLabel.type = "button";
     rowLabel.className = "puzzle-row-number";
     rowLabel.textContent = gift.id;
-    rowLabel.setAttribute("aria-label", "查看" + gift.name + "的提示");
+    rowLabel.setAttribute("aria-label", "查看 " + gift.id + " 号" + gift.name + "的提示");
+    if (gift.id === 6) {
+      const six = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      six.setAttribute("viewBox", "0 0 24 30");
+      six.setAttribute("class", "handwritten-six");
+      six.setAttribute("aria-hidden", "true");
+      const stroke = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      stroke.setAttribute("d", "M18 4C12 2 6 10 5 18C4 24 8 28 13 26C20 24 19 17 14 16C10 15 6 18 6 22");
+      six.append(stroke);
+      rowLabel.textContent = "";
+      rowLabel.append(six);
+    }
     rowLabel.onclick = () => focusWord(cells);
     entry.append(rowLabel, answer);
     grid.append(entry);
@@ -178,6 +189,28 @@ function createCrossword() {
     revealLetters(row);
     rows.push(row);
   }
+
+  // Draw each shared edge only once, avoiding doubled borders between columns.
+  const edges = new Set();
+  for (const { gift, cells } of rows) {
+    const x = gift.row, top = crossRow - gift.letter;
+    for (let y = top; y < top + cells.length; y++) {
+      edges.add(`M${x} ${y}H${x + 1}`);
+      edges.add(`M${x} ${y + 1}H${x + 1}`);
+      edges.add(`M${x} ${y}V${y + 1}`);
+      edges.add(`M${x + 1} ${y}V${y + 1}`);
+    }
+  }
+  const lines = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  lines.setAttribute("class", "puzzle-grid-lines");
+  lines.setAttribute("viewBox", `0 0 ${words.length} ${rowCount}`);
+  lines.setAttribute("preserveAspectRatio", "none");
+  lines.setAttribute("aria-hidden", "true");
+  const borders = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  borders.setAttribute("d", [...edges].join(""));
+  borders.setAttribute("vector-effect", "non-scaling-stroke");
+  lines.append(borders);
+  grid.append(lines);
 
   const period = document.createElement("span");
   period.className = "cross-period";

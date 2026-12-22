@@ -46,6 +46,7 @@ function openPuzzle(store = new Map(), { blockedStorage = false } = {}) {
   const elements = new Map();
   const document = {
     createElement(tag) { return new Element(tag, document); },
+    createElementNS(namespace, tag) { return new Element(tag, document); },
     querySelector(selector) {
       if (!elements.has(selector)) elements.set(selector, new Element("div", document));
       return elements.get(selector);
