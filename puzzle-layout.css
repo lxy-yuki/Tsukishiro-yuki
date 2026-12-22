@@ -99,6 +99,12 @@
   caret-color:#204632;
 }
 .puzzle-word input.cross-cell {background:#f7e6a8; }
+.puzzle-word input.hint-cell {
+  color:#713826;
+  text-decoration:underline;
+  text-underline-offset:.15em;
+  cursor:default;
+}
 .puzzle-word input:focus {
   z-index:3;
   outline:2px solid #205938;
