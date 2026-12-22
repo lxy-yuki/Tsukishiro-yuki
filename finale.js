@@ -3,10 +3,12 @@ const finale = (() => {
   const dialog = document.querySelector("#finale");
   const find = selector => dialog.querySelector(selector);
   const wish = find(".wish");
+  const prefix = find(".wish-prefix");
+  const pinyin = find(".wish-pinyin");
+  const hanzi = find(".wish-hanzi");
   const wishStage = find(".wish-stage");
   const cardStage = find(".card-stage");
   const replay = find("#replay-finale");
-  const instruction = find("#finale-instruction");
   find("#ending-discussion").href = FORUM_DISCUSSION_URL;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let sources = [];
@@ -87,10 +89,11 @@ const finale = (() => {
     const scale = Math.min(1.8, innerWidth * .85 / line.width);
     const centerX = line.left + line.width / 2;
     const centerY = line.top + line.height / 2;
-    const paper = [...wish.children].map(el => el.getBoundingClientRect());
+    const glyphs = [prefix, ...pinyin.children];
+    const paper = glyphs.map(el => el.getBoundingClientRect());
     const cells = sources.map(el => el.getBoundingClientRect());
     const glow = "0 0 18px #ffc763aa, 0 1px 4px #43201099";
-    [...wish.children].forEach((el, i) => {
+    glyphs.forEach((el, i) => {
       const source = cells[i];
       const dest = paper[i];
       const x = dest.left + dest.width / 2;
@@ -122,10 +125,9 @@ const finale = (() => {
 
   function renderPinyin() {
     wish.classList.remove("is-chinese");
-    wish.setAttribute("lang", "en");
-    wish.replaceChildren(...sources.map((source, index) => {
+    pinyin.replaceChildren(...sources.slice(1).map(source => {
       const glyph = document.createElement("span");
-      glyph.textContent = index === 0 ? "Give Me" : (source.value || source.textContent).toLowerCase();
+      glyph.textContent = (source.value || source.textContent).toLowerCase();
       return glyph;
     }));
   }
@@ -136,8 +138,7 @@ const finale = (() => {
     wishStage.hidden = false;
     wishStage.inert = false;
     cardStage.hidden = true;
-    instruction.hidden = false;
-    wishStage.setAttribute("aria-label", "Give Me houhuiyao。点击任意处继续。");
+    wishStage.setAttribute("aria-label", "Give Me houhuiyao");
     replay.querySelector("span").textContent = "再看一遍";
     wishStage.focus({ preventScroll: true });
   }
@@ -156,20 +157,22 @@ const finale = (() => {
 
   function advance() {
     if (dialog.dataset.stage === "pinyin") {
-      dialog.dataset.stage = "chinese";
-      wish.classList.add("is-chinese");
-      wish.setAttribute("lang", "zh-CN");
-      wish.replaceChildren(...["Give Me", "后", "悔", "药"].map((text, index) => {
-        const glyph = document.createElement("span");
-        glyph.textContent = text;
-        if (!index) glyph.lang = "en";
-        return glyph;
-      }));
-      wishStage.setAttribute("aria-label", "Give Me 后悔药。再次点击，展开贺卡。");
+      dialog.dataset.stage = "translating";
+      const finish = () => {
+        wish.classList.add("is-chinese");
+        cancelAnimations();
+        dialog.dataset.stage = "chinese";
+        wishStage.setAttribute("aria-label", "Give Me 后悔药");
+      };
+      if (reducedMotion.matches || !pinyin.animate) finish();
+      else {
+        // Keep the original pinyin in layout so the prefix and suffix width never move.
+        animate(pinyin, [{opacity:1},{opacity:0}], 700, 0, "ease-in-out");
+        animate(hanzi, [{opacity:0},{opacity:1}], 700, 0, "ease-in-out", finish);
+      }
     } else if (dialog.dataset.stage === "chinese") {
       dialog.dataset.stage = "fading";
       wishStage.inert = true;
-      instruction.hidden = true;
       if (reducedMotion.matches || !wish.animate) showCard();
       else animate(find(".wish-line"), [{ opacity: 1 }, { opacity: 0 }], 1000, 0, "ease", showCard);
     }
@@ -182,7 +185,6 @@ const finale = (() => {
     wishStage.hidden = false;
     wishStage.inert = true;
     cardStage.hidden = true;
-    instruction.hidden = true;
     dialog.scrollTop = 0;
     replay.querySelector("span").textContent = "跳过动画";
     playChimes();

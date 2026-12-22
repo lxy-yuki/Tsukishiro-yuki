@@ -25,12 +25,16 @@ function endingPage({reduced=false,sound=false}={}) {
     emit(name,props={}) {for(const fn of this.listeners[name]??[]) fn({target:this,preventDefault(){},...props});}
     closest() {return null;}
     focus() {}
-    animate(frames,options) {const effect={frames,options,onfinish:null,cancel(){this.cancelled=true;},finish(){this.onfinish?.();}};effects.push(effect);return effect;}
+    animate(frames,options) {const effect={target:this,frames,options,onfinish:null,cancel(){this.cancelled=true;},finish(){this.onfinish?.();}};effects.push(effect);return effect;}
     showModal() {this.open=true;}
     close() {this.open=false;this.emit("close");}
   }
   function element(selector) {if(!elements.has(selector))elements.set(selector,new Element());return elements.get(selector);}
   const dialog=element("#finale"),wish=element(".wish");
+  const prefix=element(".wish-prefix"),pinyin=element(".wish-pinyin"),hanzi=element(".wish-hanzi");
+  prefix.textContent="Give Me";
+  element(".wish-ending").replaceChildren(pinyin,hanzi);
+  wish.replaceChildren(prefix,element(".wish-ending"));
   let stopped=0;
   const context=vm.createContext({
     document:{querySelector:element,createElement:()=>new Element(),addEventListener(){}},
@@ -42,7 +46,7 @@ function endingPage({reduced=false,sound=false}={}) {
   vm.runInContext(fs.readFileSync(path.join(root,"finale.js"),"utf8"),context);
   const sources=["Give me",..."HOUHUIYA","o"].map(text=>{const node=new Element();node.textContent=text;node.value=text;return node;});
   context.sources=sources;
-  return {dialog,wish,effects,element,sources,context,tones,gains,
+  return {dialog,wish,prefix,pinyin,hanzi,effects,element,sources,context,tones,gains,
     open(){vm.runInContext("finale.open(sources)",context);},
     skip(){element("#replay-finale").onclick();},
     click(target=element(".wish-stage")){dialog.emit("click",{target});},
@@ -90,8 +94,19 @@ test("the original chime notes and tails survive the pinyin pause, including red
 test("two separate clicks change only the phrase, then fade it before showing body-only card",()=>{
   const page=endingPage();page.open();page.skip();
   page.click();
+  assert.equal(page.dialog.dataset.stage,"translating");
+  assert.equal(page.effects.at(-1).options.duration,700);
+  assert.equal(page.effects.at(-2).options.duration,700);
+  assert.equal(page.effects.at(-1).target,page.hanzi);
+  assert.equal(page.effects.at(-2).target,page.pinyin);
+  assert.equal(page.wish.children[0],page.prefix);
+  assert.equal(page.pinyin.textContent,"houhuiyao");
+  page.click();assert.equal(page.dialog.dataset.stage,"translating");
+  page.effects.findLast(effect=>effect.onfinish)?.finish();
   assert.equal(page.dialog.dataset.stage,"chinese");
-  assert.equal(page.wish.textContent,"Give Me后悔药");
+  assert.equal(page.element(".wish-stage").attributes["aria-label"],"Give Me 后悔药");
+  assert.equal(page.wish.children[0],page.prefix);
+  assert.equal(page.pinyin.textContent,"houhuiyao");
   assert.equal(page.element(".card-stage").hidden,true);
   page.click();
   assert.equal(page.dialog.dataset.stage,"fading");
@@ -108,6 +123,18 @@ test("two separate clicks change only the phrase, then fade it before showing bo
   assert.ok(!html.includes('id="finale-answer"'));
   assert.ok(html.includes('class="pen-stroke"'));
   assert.ok(html.includes("M8 23Q126 5 325 12"));
+});
+
+test("the hidden pinyin continues to reserve its width and replay cancels a pending translation",()=>{
+  const page=endingPage();page.open();page.skip();
+  const originalPrefix=page.wish.children[0], originalEnding=page.wish.children[1];
+  page.click();
+  const pending=page.effects.findLast(effect=>effect.onfinish);
+  page.skip();pending.finish();
+  assert.equal(page.dialog.dataset.stage,"intro");
+  assert.equal(page.wish.children[0],originalPrefix);
+  assert.equal(page.wish.children[1],originalEnding);
+  assert.equal(page.pinyin.textContent,"houhuiyao");
 });
 
 test("reduced motion still requires both clicks, and keyboard users can advance",()=>{
