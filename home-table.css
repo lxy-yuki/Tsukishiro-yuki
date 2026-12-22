@@ -13,7 +13,7 @@
   top: -23.365%;
 }
 .present-page .stationery::before {
-  background-image: url("assets/present-table.svg");
+  background-image: url("assets/present-table.svg?v=2");
 }
 .puzzle-page .stationery::before {
   background-image: url("assets/present-table.svg?v=4#paper");
