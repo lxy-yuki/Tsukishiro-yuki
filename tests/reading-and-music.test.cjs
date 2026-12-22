@@ -56,6 +56,22 @@ test("all nine memories get separate sections and retain their text and headings
   }
 });
 
+test("gift-description paragraphs keep every line, hollow mask and italic quotation", () => {
+  const context = copyPage();
+  const descriptions = vm.runInContext("GIFTS.map(g=>g.description)", context);
+  const emphasis = vm.runInContext('WORKBOOK_ITALICS.filter(cell=>cell.sheet==="物品介绍与一级谜题").flatMap(cell=>cell.text)', context);
+  for (const text of descriptions) {
+    const target = new Element(); context.target = target; context.text = text;
+    vm.runInContext("CopyText.paragraphs(target,text)", context);
+    assert.equal(target.textContent, text.split(/\r?\n/).filter(line=>line.trim()).join("").replace(/⬛/g,"□"));
+    assert.ok(target.children.every(child=>child.tag === "p"));
+    const renderedEmphasis = target.find("em").map(em=>em.textContent).join("");
+    for (const chunk of emphasis) if (text.includes(chunk)) {
+      assert.ok(renderedEmphasis.includes(chunk.replace(/\r?\n/g,"").replace(/⬛/g,"□")));
+    }
+  }
+});
+
 test("chat paragraphs preserve emphasis and untrusted markup remains plain text", () => {
   const context = copyPage(), target = new Element();
   context.target = target;

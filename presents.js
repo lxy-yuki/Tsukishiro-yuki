@@ -167,7 +167,7 @@ function render() {
   $("#detail-return").setAttribute("aria-label",gift.name+"，点击返回礼物箱");
   $("#detail-title").textContent=gift.name;
   $("#detail-number").textContent="物品  /  "+numberOf(id);
-  CopyText.inline($("#detail-description"),gift.description);
+  CopyText.paragraphs($("#detail-description"),gift.description);
   $("#detail-description").scrollTop=0;
   setExpanded(false);
   $("#riddle-title").textContent="谜题"+numberOf(id);

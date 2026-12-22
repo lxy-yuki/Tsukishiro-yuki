@@ -1,21 +1,22 @@
-// Keep the crossword in place while the card is open.
+// The ending pauses for two player clicks before revealing the card.
 const finale = (() => {
   const dialog = document.querySelector("#finale");
   const find = selector => dialog.querySelector(selector);
   const wish = find(".wish");
+  const wishStage = find(".wish-stage");
+  const cardStage = find(".card-stage");
   const replay = find("#replay-finale");
+  const instruction = find("#finale-instruction");
   find("#ending-discussion").href = FORUM_DISCUSSION_URL;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let sources = [];
   let animations = [];
+  let generation = 0;
   let audio, chimes;
 
-  function setNext(reminder) {
-    const missing = find("#finale-missing");
-    missing.hidden = !reminder;
-    missing.textContent = reminder;
-    find("#finale-next").href = reminder ? "present.html" : "present.html#gift-9";
-    find("#finale-next span").textContent = reminder ? "返回礼物箱" : "查看 09 号纸箱";
+  function setNext() {
+    find("#finale-next").href = "present.html";
+    find("#finale-next span").textContent = "返回礼物箱";
   }
 
   // A short music-box phrase in the same key (D major) as the looping track.
@@ -62,14 +63,21 @@ const finale = (() => {
 
   document.addEventListener("visibilitychange", () => { if (document.hidden) hush(); });
 
-  function animate(element, frames, duration, delay = 0, easing = "ease") {
+  function cancelAnimations() {
+    generation++;
+    for (const effect of animations) {
+      effect.onfinish = null;
+      effect.cancel();
+    }
+    animations = [];
+  }
+
+  function animate(element, frames, duration, delay = 0, easing = "ease", done) {
+    const current = generation;
     const effect = element.animate(frames, { duration, delay, easing, fill: "both" });
     animations.push(effect);
+    if (done) effect.onfinish = () => { if (generation === current && dialog.open) done(); };
     return effect;
-  }
-  function reveal(selector, delay, duration = 550) {
-    return animate(find(selector), [{ opacity: 0, transform: "translateY(8px)" },
-      { opacity: 1, transform: "none" }], duration, delay);
   }
 
   // Each glyph has three positions: its own square, the line in the dark,
@@ -106,69 +114,124 @@ const finale = (() => {
           { transform: hop, offset: .41, easing: "ease-in" },
           { transform: middle, offset: .48 },
         ] : []),
-        { transform: middle, ...bright, offset: .65, easing: "ease-in-out" },
+        { transform: middle, ...bright, offset: .8, easing: "ease-in-out" },
         { opacity: 1, transform: "none", color: getComputedStyle(el).color, textShadow: "none", offset: 1 },
-      ], 2560, 850, "linear");
+      ], 3350, 850, "linear");
     });
   }
 
-  function finishIntro() {
+  function renderPinyin() {
+    wish.classList.remove("is-chinese");
+    wish.setAttribute("lang", "en");
+    wish.replaceChildren(...sources.map((source, index) => {
+      const glyph = document.createElement("span");
+      glyph.textContent = index === 0 ? "Give Me" : (source.value || source.textContent).toLowerCase();
+      return glyph;
+    }));
+  }
+
+  function showPinyin() {
+    cancelAnimations();
     hush();
-    for (const effect of animations) effect.cancel();
-    animations = [];
+    dialog.dataset.stage = "pinyin";
+    wishStage.hidden = false;
+    wishStage.inert = false;
+    cardStage.hidden = true;
+    instruction.hidden = false;
+    wishStage.setAttribute("aria-label", "Give Me houhuiyao。点击任意处继续。");
     replay.querySelector("span").textContent = "再看一遍";
-    dialog.classList.remove("opening");
-    find(".finale-actions").inert = false;
-    find(".letter-copy").inert = false;
+    wishStage.focus({ preventScroll: true });
+  }
+
+  function showCard() {
+    cancelAnimations();
+    dialog.dataset.stage = "card";
+    wishStage.hidden = true;
+    cardStage.hidden = false;
+    if (!reducedMotion.matches && cardStage.animate) {
+      animate(cardStage, [{ opacity: 0, transform: "translateY(12px)" },
+        { opacity: 1, transform: "none" }], 950);
+    }
+    find(".keepsake").focus({ preventScroll: true });
+  }
+
+  function advance() {
+    if (dialog.dataset.stage === "pinyin") {
+      dialog.dataset.stage = "chinese";
+      wish.classList.add("is-chinese");
+      wish.setAttribute("lang", "zh-CN");
+      wish.replaceChildren(...["Give Me", "后", "悔", "药"].map((text, index) => {
+        const glyph = document.createElement("span");
+        glyph.textContent = text;
+        if (!index) glyph.lang = "en";
+        return glyph;
+      }));
+      wishStage.setAttribute("aria-label", "Give Me 后悔药。再次点击，展开贺卡。");
+    } else if (dialog.dataset.stage === "chinese") {
+      dialog.dataset.stage = "fading";
+      wishStage.inert = true;
+      instruction.hidden = true;
+      if (reducedMotion.matches || !wish.animate) showCard();
+      else animate(find(".wish-line"), [{ opacity: 1 }, { opacity: 0 }], 1000, 0, "ease", showCard);
+    }
   }
 
   function play() {
-    playChimes();
-    if (reducedMotion.matches || !dialog.animate) return;
-    dialog.classList.add("opening");
-    find(".finale-actions").inert = true;
-    find(".letter-copy").inert = true;
-    replay.querySelector("span").textContent = "跳过动画";
+    cancelAnimations();
+    renderPinyin();
+    dialog.dataset.stage = "intro";
+    wishStage.hidden = false;
+    wishStage.inert = true;
+    cardStage.hidden = true;
+    instruction.hidden = true;
     dialog.scrollTop = 0;
+    replay.querySelector("span").textContent = "跳过动画";
+    playChimes();
+    if (reducedMotion.matches || !wish.animate) { showPinyin(); return; }
 
     gatherLetters();
-    sources.slice(1, -1).forEach((el, i) => {
-      animate(el, [{}, { backgroundColor: "#ffd263", color: "#6f291d",
+    sources.slice(1, -1).forEach((element, index) => {
+      animate(element, [{}, { backgroundColor: "#ffd263", color: "#6f291d",
         boxShadow: "0 0 19px #ffd06b", transform: "translateY(-3px)" },
-        { backgroundColor: "#ffe395", color: "#6f291d" }], 380, i * 105);
+        { backgroundColor: "#ffe395", color: "#6f291d" }], 380, index * 105);
     });
     animate(find(".winter-night"), [{ opacity: 0 }, { opacity: 1 }], 760, 645);
-    animate(find(".letter-paper"), [{ opacity: 0 }, { opacity: 1 }], 750, 2530);
-    animate(find(".pen-stroke path"), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 670, 3360);
-    reveal("#finale-title", 3040);
-    reveal("#finale-answer", 3510);
-    reveal(".afterthought p:first-child", 3980);
-    reveal(".afterthought p:nth-child(2)", 4720);
-    reveal(".signoff", 5120);
-    reveal(".finale-actions", 5300, 500).onfinish = finishIntro;
+    // Hold the gathered letters longer before the paper appears.
+    animate(find(".wish-sheet .letter-paper"), [{ opacity: 0 }, { opacity: 1 }], 750, 3450);
+    animate(find(".pen-stroke"), [{ opacity: 0 }, { opacity: 1 }], 300, 4100);
+    animate(find(".pen-stroke path"), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+      650, 4200, "ease", showPinyin);
   }
 
   function open(elements) {
     if (dialog.open) return;
     stopMusicForFinale();
     sources = elements;
-    wish.replaceChildren(...sources.map((source, i) => {
-      const glyph = document.createElement("span");
-      glyph.textContent = i === 0 ? "Give me" : (source.value || source.textContent).toLowerCase();
-      return glyph;
-    }));
-    find("#finale-answer span").textContent = wish.firstChild.textContent + " " +
-      [...wish.children].slice(1).map(el => el.textContent).join("") + "，";
+    setNext();
     dialog.showModal();
     play();
   }
 
   replay.onclick = () => {
-    if (animations.length) finishIntro();
+    if (dialog.dataset.stage === "intro") showPinyin();
     else play();
   };
   find("#close-finale").onclick = () => dialog.close();
-  dialog.addEventListener("close", finishIntro);
+  dialog.addEventListener("click", event => {
+    if (!event.target.closest(".finale-tools, a, button")) advance();
+  });
+  dialog.addEventListener("keydown", event => {
+    if ((event.key === "Enter" || event.key === " ") && !event.repeat
+      && !event.target.closest(".finale-tools, a, button")) {
+      event.preventDefault();
+      advance();
+    }
+  });
+  dialog.addEventListener("close", () => {
+    cancelAnimations();
+    hush();
+    dialog.dataset.stage = "closed";
+  });
   window.addEventListener("pagehide", () => {
     hush();
     if (dialog.open) dialog.close();
