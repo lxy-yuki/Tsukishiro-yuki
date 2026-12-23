@@ -19,7 +19,7 @@ node server.mjs
 
 ## 页面与文案
 
-- 原始工作簿为 `文案/missing christmas6.0.xlsx`，网站使用本地脚本。论坛原帖在 `forum.html`。论坛和结算贺卡共用 `content.js` 顶部的 `FORUM_DISCUSSION_URL`，目前指向 `discussion.html` 占位页，将来修改这一个值即可。
+- 原始工作簿为 `文案/missing christmas6.0.xlsx`，网站使用本地脚本。论坛原帖在 `forum.html`。论坛讨论链接由 `content.js` 顶部的 `FORUM_DISCUSSION_URL` 配置，结算贺卡的「链接放在这里」在 `puzzle.html` 中单独配置，指向指定小红书主页并在新标签页打开。
 - 回忆按小标题分成淡色区块：回忆正文使用楷体／衬线字体并首行缩进，对话使用无衬线字体并顶格；所有区块标题加粗。搜索回答增加段间距，并在右下角保留工作簿的线索编号。
 - `copy-format-data.js` 由 `python scripts/extract-copy-format.py` 只读提取工作簿斜体与搜索编号，供 `copy-format.js` 安全渲染。更新表格的格式后需重新运行提取脚本。网页文案的黑色方块统一显示为随文字颜色的空心方框，原工作簿保持原样。
 - 从论坛点击「开始解谜」并确认音量提示，在新标签页打开礼物箱。悬停物品或用 Tab 聚焦编号查看预览，点击物品或编号进入详情。一级题解开后显示对应的回忆和字谜提示，之后可重读。

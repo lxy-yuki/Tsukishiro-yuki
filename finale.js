@@ -9,7 +9,6 @@ const finale = (() => {
   const wishStage = find(".wish-stage");
   const cardStage = find(".card-stage");
   const replay = find("#replay-finale");
-  find("#ending-discussion").href = FORUM_DISCUSSION_URL;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let sources = [];
   let animations = [];
