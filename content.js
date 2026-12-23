@@ -1,5 +1,5 @@
 // 文案/missing christmas6.0.xlsx。id 对应物品编号，art 对应 PNG 图号。
-const FORUM_DISCUSSION_URL = "discussion.html";
+const FORUM_DISCUSSION_URL = "https://www.xiaohongshu.com/user/profile/6743fb23000000001d02f524";
 const GUIDE = {
   "help": "了解游戏流程",
   "text": "您的最终目的是解开右下角信封中的字谜（标注为puzzle按钮），箱子中的物品会成为您的线索。点击每个物品会出现物品相关的介绍，并附有一道可以通过物品介绍以及关键词搜索得到的物品谜题。解开每件物品谜题后，可以得到更多补充线索，指向最终字谜的答案。",
