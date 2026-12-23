@@ -36,11 +36,6 @@
       Q1079 339 1064 337 Q1044 332 1023 337
       Q997 342 969 353Z"/>
   </g>
-  <g fill="none" stroke-linecap="round">
-    <path d="M416 526 Q435 517 456 522 M557 509 C578 497 605 494 631 484" stroke="#c6d5b7" stroke-width="1.4" opacity=".72"/>
-    <path d="M435 551 Q445 552 447 559 C449 567 458 566 471 570 Q486 574 498 572" stroke="#b5cfa9" stroke-width="1.8"/>
-    <path d="M486 542 Q496 545 504 542" stroke="#b6cfa8" stroke-width="1.4"/>
-  </g>
   <path fill="#bd9190" d="M864 457 L902 443
     C937 457 966 477 999 487
     Q1024 495 1042 510 C1053 517 1050 524 1065 530

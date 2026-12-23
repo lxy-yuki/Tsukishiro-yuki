@@ -13,12 +13,15 @@
   top: -23.365%;
 }
 .present-page .stationery::before {
-  background-image: url("assets/present-table.svg");
+  background-image: url("assets/present-table.svg?v=2");
 }
 .puzzle-page .stationery::before {
   background-image: url("assets/present-table.svg?v=4#paper");
 }
 .gift-scene .gift-box { filter: none; }
+.present-page #detail-description {white-space:normal;}
+.present-page #detail-description p {margin:0;}
+.present-page #detail-description p + p {margin-top:.7em;}
 .gift-scene[data-preview] .gift-box { filter: blur(4px) saturate(.72); }
 
 /* The empty carton in present0.2 sits exactly over the full one. */
