@@ -248,6 +248,7 @@ test("05 accepts marriage in eight cells and upgrades seven-cell drafts", () => 
     assert.equal(restored.cells.map(cell => cell.value || "_").join(""), expected);
   }
 });
+
 test("malformed stored error counts cannot reveal arbitrary letters or crash the page", () => {
   const key = "missing-christmas-story-v1:grid-hint-attempts-v1";
   for (const value of ["{broken", "null", '"text"', '{"2":-6,"1":1.5,"4":"9"}']) {

@@ -813,7 +813,7 @@ a { color: inherit; }
 .detail-card .detail-field {border:1px solid #d4b9808f; background:#062f20aa; padding:1rem 1.25rem 1.2rem;}
 .detail-field h3 {font-size:1.1rem;letter-spacing:.08em;}
 .hint, .detail-field .hint {margin:.4rem 0 .8rem;font-size:.88rem;line-height:1.65;}
-.detail-field .hint {color:#c1d0bc;}
+.detail-field .hint {color:#c1d0bc;white-space:pre-line;}
 .answer-line {display:flex;align-items:stretch;border:1px solid #dcc38f;border-radius:5px; overflow:hidden;background:#fffaeb;}
 .answer-line input {width:0;flex:1; padding:.5rem .8rem; border:none; color:#243829; background:transparent;}
 .answer-line button {border:none; font-size:1.3rem; padding:.26rem 1rem;background:#e4c78e;color:#163c27;}
